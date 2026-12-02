@@ -1,0 +1,1000 @@
+Case 1: knotted  # existing uva11767-sample.in case 1 | crossings=3 | Delta=1 + -1t + t^2
+Case 2: straightened  # existing uva11767-sample.in case 2 | crossings=3 | Delta=1
+Case 3: straightened  # existing uva11767-extra.in case 1 | crossings=0 | Delta=1
+Case 4: straightened  # existing uva11767-extra.in case 2 | crossings=1 | Delta=1
+Case 5: knotted  # existing uva11767-mirror.in case 1 | crossings=3 | Delta=1 + -1t + t^2
+Case 6: straightened  # existing uva11767-mirror.in case 2 | crossings=3 | Delta=1
+Case 7: knotted  # torus knot T(2,3) | crossings=3 | Delta=1 + -1t + t^2
+Case 8: knotted  # torus knot T(2,5) | crossings=5 | Delta=1 + -1t + t^2 + -1t^3 + t^4
+Case 9: knotted  # torus knot T(2,7) | crossings=7 | Delta=1 + -1t + t^2 + -1t^3 + t^4 + -1t^5 + t^6
+Case 10: knotted  # torus knot T(2,9) | crossings=9 | Delta=1 + -1t + t^2 + -1t^3 + t^4 + -1t^5 + t^6 + -1t^7 + t^8
+Case 11: knotted  # torus knot T(2,11) | crossings=11 | Delta=1 + -1t + t^2 + -1t^3 + t^4 + -1t^5 + t^6 + -1t^7 + t^8 + -1t^9 + t^10
+Case 12: knotted  # torus knot T(2,13) | crossings=13 | Delta=1 + -1t + t^2 + -1t^3 + t^4 + -1t^5 + t^6 + -1t^7 + t^8 + -1t^9 + t^10 + -1t^11 + t^12
+Case 13: knotted  # torus knot T(2,15) | crossings=15 | Delta=1 + -1t + t^2 + -1t^3 + t^4 + -1t^5 + t^6 + -1t^7 + t^8 + -1t^9 + t^10 + -1t^11 + t^12 + -1t^13 + t^14
+Case 14: knotted  # torus knot T(2,17) | crossings=17 | Delta=1 + -1t + t^2 + -1t^3 + t^4 + -1t^5 + t^6 + -1t^7 + t^8 + -1t^9 + t^10 + -1t^11 + t^12 + -1t^13 + t^14 + -1t^15 + t^16
+Case 15: knotted  # torus knot T(2,19) | crossings=19 | Delta=1 + -1t + t^2 + -1t^3 + t^4 + -1t^5 + t^6 + -1t^7 + t^8 + -1t^9 + t^10 + -1t^11 + t^12 + -1t^13 + t^14 + -1t^15 + t^16 + -1t^17 + t^18
+Case 16: knotted  # torus knot T(2,21) | crossings=21 | Delta=1 + -1t + t^2 + -1t^3 + t^4 + -1t^5 + t^6 + -1t^7 + t^8 + -1t^9 + t^10 + -1t^11 + t^12 + -1t^13 + t^14 + -1t^15 + t^16 + -1t^17 + t^18 + -1t^19 + t^20
+Case 17: knotted  # twist knot P(1,1,3) | crossings=5 | Delta=2 + -3t + 2t^2
+Case 18: knotted  # twist knot P(1,1,5) | crossings=7 | Delta=3 + -5t + 3t^2
+Case 19: knotted  # twist knot P(1,1,7) | crossings=9 | Delta=4 + -7t + 4t^2
+Case 20: knotted  # twist knot P(1,1,9) | crossings=11 | Delta=5 + -9t + 5t^2
+Case 21: knotted  # twist knot P(1,1,11) | crossings=13 | Delta=6 + -11t + 6t^2
+Case 22: knotted  # twist knot P(1,1,13) | crossings=15 | Delta=7 + -13t + 7t^2
+Case 23: knotted  # twist knot P(1,1,15) | crossings=17 | Delta=8 + -15t + 8t^2
+Case 24: knotted  # twist knot P(1,1,17) | crossings=19 | Delta=9 + -17t + 9t^2
+Case 25: knotted  # twist knot P(1,1,19) | crossings=21 | Delta=10 + -19t + 10t^2
+Case 26: knotted  # twist knot P(1,1,21) | crossings=23 | Delta=11 + -21t + 11t^2
+Case 27: knotted  # twist knot P(1,1,-3) | crossings=5 | Delta=-1 + 3t + -1t^2
+Case 28: knotted  # twist knot P(1,1,-5) | crossings=7 | Delta=-2 + 5t + -2t^2
+Case 29: knotted  # twist knot P(1,1,-7) | crossings=9 | Delta=-3 + 7t + -3t^2
+Case 30: knotted  # twist knot P(1,1,-9) | crossings=11 | Delta=-4 + 9t + -4t^2
+Case 31: knotted  # twist knot P(1,1,-11) | crossings=13 | Delta=-5 + 11t + -5t^2
+Case 32: knotted  # twist knot P(1,1,-13) | crossings=15 | Delta=-6 + 13t + -6t^2
+Case 33: knotted  # twist knot P(1,1,-15) | crossings=17 | Delta=-7 + 15t + -7t^2
+Case 34: knotted  # twist knot P(1,1,-17) | crossings=19 | Delta=-8 + 17t + -8t^2
+Case 35: knotted  # twist knot P(1,1,-19) | crossings=21 | Delta=-9 + 19t + -9t^2
+Case 36: knotted  # twist knot P(1,1,-21) | crossings=23 | Delta=-10 + 21t + -10t^2
+Case 37: knotted  # pretzel P(-3,5,7) | crossings=15 | Delta=1
+Case 38: knotted  # pretzel P(-5,7,17) | crossings=29 | Delta=1
+Case 39: knotted  # pretzel P(3,5,7) | crossings=15 | Delta=18 + -35t + 18t^2
+Case 40: knotted  # pretzel P(1,3,3) | crossings=7 | Delta=4 + -7t + 4t^2
+Case 41: knotted  # pretzel P(5,5,5) | crossings=15 | Delta=19 + -37t + 19t^2
+Case 42: knotted  # pretzel P(3,3,5) | crossings=11 | Delta=10 + -19t + 10t^2
+Case 43: knotted  # pretzel P(1,3,5) | crossings=9 | Delta=6 + -11t + 6t^2
+Case 44: knotted  # pretzel P(3,3,7) | crossings=13 | Delta=13 + -25t + 13t^2
+Case 45: knotted  # pretzel P(-3,3,5) | crossings=11 | Delta=-2 + 5t + -2t^2
+Case 46: knotted  # pretzel P(1,5,7) | crossings=13 | Delta=12 + -23t + 12t^2
+Case 47: knotted  # pretzel P(-11,13,-19) | crossings=43 | Delta=-45 + 91t + -45t^2
+Case 48: knotted  # pretzel P(1,-3,5) | crossings=9 | Delta=-3 + 7t + -3t^2
+Case 49: knotted  # pretzel P(5,15,17) | crossings=37 | Delta=104 + -207t + 104t^2
+Case 50: knotted  # pretzel P(5,9,-19) | crossings=33 | Delta=-55 + 111t + -55t^2
+Case 51: knotted  # pretzel P(-1,3,-11) | crossings=15 | Delta=-6 + 13t + -6t^2
+Case 52: knotted  # pretzel P(3,9,19) | crossings=31 | Delta=64 + -127t + 64t^2
+Case 53: knotted  # pretzel P(3,5,15) | crossings=23 | Delta=34 + -67t + 34t^2
+Case 54: knotted  # pretzel P(-5,9,-17) | crossings=31 | Delta=-28 + 57t + -28t^2
+Case 55: knotted  # pretzel P(-3,-5,-7) | crossings=15 | Delta=18 + -35t + 18t^2
+Case 56: knotted  # pretzel P(1,-9,15) | crossings=25 | Delta=-32 + 65t + -32t^2
+Case 57: knotted  # pretzel P(-3,-7,-19) | crossings=29 | Delta=53 + -105t + 53t^2
+Case 58: knotted  # pretzel P(-3,-11,19) | crossings=33 | Delta=-58 + 117t + -58t^2
+Case 59: knotted  # pretzel P(5,-11,11) | crossings=27 | Delta=-30 + 61t + -30t^2
+Case 60: knotted  # pretzel P(3,-3,15) | crossings=21 | Delta=-2 + 5t + -2t^2
+Case 61: knotted  # pretzel P(-7,-9,17) | crossings=33 | Delta=-52 + 105t + -52t^2
+Case 62: knotted  # pretzel P(7,-13,-13) | crossings=33 | Delta=-3 + 7t + -3t^2
+Case 63: knotted  # pretzel P(-3,-5,-9) | crossings=17 | Delta=22 + -43t + 22t^2
+Case 64: knotted  # pretzel P(-5,7,13) | crossings=25 | Delta=-2 + 5t + -2t^2
+Case 65: knotted  # pretzel P(-9,11,-21) | crossings=41 | Delta=-35 + 71t + -35t^2
+Case 66: knotted  # pretzel P(5,-5,-13) | crossings=23 | Delta=-6 + 13t + -6t^2
+Case 67: knotted  # pretzel P(-7,9,21) | crossings=37 | Delta=-5 + 11t + -5t^2
+Case 68: knotted  # pretzel P(1,5,5) | crossings=11 | Delta=9 + -17t + 9t^2
+Case 69: knotted  # pretzel P(-7,-9,-17) | crossings=33 | Delta=84 + -167t + 84t^2
+Case 70: knotted  # pretzel P(-5,7,-21) | crossings=33 | Delta=-19 + 39t + -19t^2
+Case 71: knotted  # pretzel P(-3,-9,-21) | crossings=33 | Delta=70 + -139t + 70t^2
+Case 72: knotted  # pretzel P(3,7,9) | crossings=19 | Delta=28 + -55t + 28t^2
+Case 73: knotted  # pretzel P(-5,-11,21) | crossings=37 | Delta=-70 + 141t + -70t^2
+Case 74: knotted  # pretzel P(-1,5,-13) | crossings=19 | Delta=-14 + 29t + -14t^2
+Case 75: knotted  # pretzel P(-3,7,19) | crossings=29 | Delta=14 + -27t + 14t^2
+Case 76: knotted  # pretzel P(-13,13,-13) | crossings=39 | Delta=-42 + 85t + -42t^2
+Case 77: knotted  # pretzel P(-3,17,-21) | crossings=41 | Delta=-86 + 173t + -86t^2
+Case 78: knotted  # pretzel P(7,-13,19) | crossings=39 | Delta=-51 + 103t + -51t^2
+Case 79: knotted  # pretzel P(-3,-3,15) | crossings=21 | Delta=-20 + 41t + -20t^2
+Case 80: knotted  # pretzel P(3,7,-11) | crossings=21 | Delta=-22 + 45t + -22t^2
+Case 81: knotted  # pretzel P(-7,15,21) | crossings=43 | Delta=16 + -31t + 16t^2
+Case 82: knotted  # pretzel P(-3,-17,19) | crossings=39 | Delta=-82 + 165t + -82t^2
+Case 83: knotted  # pretzel P(1,5,-17) | crossings=23 | Delta=-24 + 49t + -24t^2
+Case 84: knotted  # pretzel P(-7,-13,-15) | crossings=35 | Delta=98 + -195t + 98t^2
+Case 85: knotted  # pretzel P(5,-7,-19) | crossings=31 | Delta=1 + -1t + t^2
+Case 86: knotted  # pretzel P(-7,-7,-19) | crossings=33 | Delta=79 + -157t + 79t^2
+Case 87: knotted  # pretzel P(-17,19,19) | crossings=55 | Delta=-71 + 143t + -71t^2
+Case 88: knotted  # pretzel P(-15,19,19) | crossings=53 | Delta=-52 + 105t + -52t^2
+Case 89: knotted  # pretzel P(13,19,-19) | crossings=51 | Delta=-90 + 181t + -90t^2
+Case 90: knotted  # pretzel P(17,-17,-19) | crossings=53 | Delta=-72 + 145t + -72t^2
+Case 91: knotted  # pretzel P(-17,17,19) | crossings=53 | Delta=-72 + 145t + -72t^2
+Case 92: knotted  # pretzel P(-7,-9,19) | crossings=35 | Delta=-60 + 121t + -60t^2
+Case 93: knotted  # pretzel P(-9,13,-15) | crossings=37 | Delta=-44 + 89t + -44t^2
+Case 94: knotted  # pretzel P(-3,3,21) | crossings=27 | Delta=-2 + 5t + -2t^2
+Case 95: knotted  # pretzel P(9,13,-15) | crossings=37 | Delta=-53 + 107t + -53t^2
+Case 96: knotted  # pretzel P(-11,-13,-13) | crossings=37 | Delta=114 + -227t + 114t^2
+Case 97: knotted  # pretzel P(1,-7,11) | crossings=19 | Delta=-18 + 37t + -18t^2
+Case 98: knotted  # pretzel P(1,-11,-21) | crossings=33 | Delta=50 + -99t + 50t^2
+Case 99: knotted  # pretzel P(3,-5,-5) | crossings=13 | Delta=-1 + 3t + -1t^2
+Case 100: knotted  # pretzel P(-11,-11,17) | crossings=39 | Delta=-63 + 127t + -63t^2
+Case 101: knotted  # pretzel P(5,-15,15) | crossings=35 | Delta=-56 + 113t + -56t^2
+Case 102: knotted  # pretzel P(-3,11,-11) | crossings=25 | Delta=-30 + 61t + -30t^2
+Case 103: knotted  # pretzel P(3,-15,-21) | crossings=39 | Delta=52 + -103t + 52t^2
+Case 104: knotted  # pretzel P(-3,-3,-15) | crossings=21 | Delta=25 + -49t + 25t^2
+Case 105: knotted  # pretzel P(11,-11,13) | crossings=35 | Delta=-30 + 61t + -30t^2
+Case 106: knotted  # pretzel P(-7,-11,15) | crossings=33 | Delta=-48 + 97t + -48t^2
+Case 107: knotted  # pretzel P(-1,-15,21) | crossings=37 | Delta=-80 + 161t + -80t^2
+Case 108: knotted  # pretzel P(9,-11,15) | crossings=35 | Delta=-32 + 65t + -32t^2
+Case 109: knotted  # pretzel P(-3,11,19) | crossings=33 | Delta=30 + -59t + 30t^2
+Case 110: knotted  # pretzel P(3,5,-7) | crossings=15 | Delta=-10 + 21t + -10t^2
+Case 111: knotted  # pretzel P(15,-17,-21) | crossings=53 | Delta=-53 + 107t + -53t^2
+Case 112: knotted  # pretzel P(-7,-13,-19) | crossings=39 | Delta=118 + -235t + 118t^2
+Case 113: knotted  # pretzel P(-3,-5,7) | crossings=15 | Delta=-10 + 21t + -10t^2
+Case 114: knotted  # pretzel P(9,11,-13) | crossings=33 | Delta=-40 + 81t + -40t^2
+Case 115: knotted  # pretzel P(17,-17,21) | crossings=55 | Delta=-72 + 145t + -72t^2
+Case 116: knotted  # pretzel P(11,17,19) | crossings=47 | Delta=180 + -359t + 180t^2
+Case 117: knotted  # pretzel P(-3,-17,-19) | crossings=39 | Delta=108 + -215t + 108t^2
+Case 118: knotted  # pretzel P(-5,7,-13) | crossings=25 | Delta=-15 + 31t + -15t^2
+Case 119: knotted  # pretzel P(7,-9,-21) | crossings=37 | Delta=-5 + 11t + -5t^2
+Case 120: knotted  # pretzel P(3,13,19) | crossings=35 | Delta=86 + -171t + 86t^2
+Case 121: knotted  # pretzel P(9,11,-19) | crossings=39 | Delta=-70 + 141t + -70t^2
+Case 122: knotted  # pretzel P(5,-5,7) | crossings=17 | Delta=-6 + 13t + -6t^2
+Case 123: knotted  # pretzel P(-3,-11,11) | crossings=25 | Delta=-30 + 61t + -30t^2
+Case 124: knotted  # pretzel P(5,15,-17) | crossings=37 | Delta=-66 + 133t + -66t^2
+Case 125: knotted  # pretzel P(-19,19,19) | crossings=57 | Delta=-90 + 181t + -90t^2
+Case 126: knotted  # pretzel P(-7,-15,-19) | crossings=41 | Delta=131 + -261t + 131t^2
+Case 127: knotted  # pretzel P(-5,-5,21) | crossings=31 | Delta=-46 + 93t + -46t^2
+Case 128: knotted  # pretzel P(-1,-9,-21) | crossings=31 | Delta=55 + -109t + 55t^2
+Case 129: knotted  # pretzel P(9,-15,15) | crossings=39 | Delta=-56 + 113t + -56t^2
+Case 130: knotted  # pretzel P(-1,-5,-5) | crossings=11 | Delta=9 + -17t + 9t^2
+Case 131: knotted  # pretzel P(-13,-15,19) | crossings=47 | Delta=-84 + 169t + -84t^2
+Case 132: knotted  # pretzel P(-5,-13,-19) | crossings=37 | Delta=102 + -203t + 102t^2
+Case 133: knotted  # pretzel P(-3,13,-13) | crossings=29 | Delta=-42 + 85t + -42t^2
+Case 134: knotted  # pretzel P(-3,-7,-17) | crossings=27 | Delta=48 + -95t + 48t^2
+Case 135: knotted  # pretzel P(-5,-11,19) | crossings=35 | Delta=-62 + 125t + -62t^2
+Case 136: knotted  # pretzel P(11,13,15) | crossings=39 | Delta=126 + -251t + 126t^2
+Case 137: knotted  # pretzel P(5,-7,-15) | crossings=27 | Delta=-1 + 3t + -1t^2
+Case 138: knotted  # pretzel P(9,-11,19) | crossings=39 | Delta=-34 + 69t + -34t^2
+Case 139: knotted  # pretzel P(17,17,21) | crossings=55 | Delta=251 + -501t + 251t^2
+Case 140: knotted  # pretzel P(-7,13,19) | crossings=39 | Delta=6 + -11t + 6t^2
+Case 141: knotted  # composite trefoil # trefoil | crossings=6 | Delta=1 + -2t + 3t^2 + -2t^3 + t^4
+Case 142: knotted  # composite trefoil # figure-8 | crossings=8 | Delta=-1 + 4t + -5t^2 + 4t^3 + -1t^4
+Case 143: knotted  # composite figure-8 # figure-8 | crossings=10 | Delta=1 + -6t + 11t^2 + -6t^3 + t^4
+Case 144: knotted  # composite trefoil # 5_2 | crossings=8 | Delta=2 + -5t + 7t^2 + -5t^3 + 2t^4
+Case 145: knotted  # composite figure-8 # 5_2 | crossings=10 | Delta=-2 + 9t + -13t^2 + 9t^3 + -2t^4
+Case 146: knotted  # composite 5_2 # 5_2 | crossings=10 | Delta=4 + -12t + 17t^2 + -12t^3 + 4t^4
+Case 147: knotted  # composite 6_1 # 6_1 | crossings=14 | Delta=4 + -20t + 33t^2 + -20t^3 + 4t^4
+Case 148: knotted  # composite 7_2 # 8_1 | crossings=16 | Delta=-9 + 36t + -53t^2 + 36t^3 + -9t^4
+Case 149: knotted  # composite 5_2 # 7_1 | crossings=12 | Delta=2 + -5t + 7t^2 + -7t^3 + 7t^4 + -7t^5 + 7t^6 + -5t^7 + 2t^8
+Case 150: knotted  # composite figure-8 # 8_1 | crossings=14 | Delta=3 + -16t + 27t^2 + -16t^3 + 3t^4
+Case 151: knotted  # composite 7_2 # twist-9 | crossings=18 | Delta=-12 + 47t + -69t^2 + 47t^3 + -12t^4
+Case 152: knotted  # composite 5_2 # trefoil | crossings=8 | Delta=2 + -5t + 7t^2 + -5t^3 + 2t^4
+Case 153: knotted  # composite twist-9 # 7_1 | crossings=18 | Delta=-4 + 13t + -17t^2 + 17t^3 + -17t^4 + 17t^5 + -17t^6 + 13t^7 + -4t^8
+Case 154: knotted  # composite 7_1 # 6_1 | crossings=14 | Delta=-2 + 7t + -9t^2 + 9t^3 + -9t^4 + 9t^5 + -9t^6 + 7t^7 + -2t^8
+Case 155: knotted  # composite 7_2 # 6_1 | crossings=14 | Delta=-6 + 25t + -37t^2 + 25t^3 + -6t^4
+Case 156: knotted  # composite 6_1 # twist9 | crossings=18 | Delta=-10 + 43t + -65t^2 + 43t^3 + -10t^4
+Case 157: knotted  # composite 6_1 # 8_1 | crossings=16 | Delta=6 + -29t + 47t^2 + -29t^3 + 6t^4
+Case 158: knotted  # composite figure-8 # 5_1 | crossings=10 | Delta=-1 + 4t + -5t^2 + 5t^3 + -5t^4 + 4t^5 + -1t^6
+Case 159: knotted  # composite 5_2 # 8_1 | crossings=14 | Delta=-6 + 23t + -33t^2 + 23t^3 + -6t^4
+Case 160: knotted  # composite 5_1 # trefoil | crossings=8 | Delta=1 + -2t + 3t^2 + -3t^3 + 3t^4 + -2t^5 + t^6
+Case 161: knotted  # composite 8_1 # 5_2 | crossings=14 | Delta=-6 + 23t + -33t^2 + 23t^3 + -6t^4
+Case 162: knotted  # composite trefoil # 7_2 | crossings=10 | Delta=3 + -8t + 11t^2 + -8t^3 + 3t^4
+Case 163: knotted  # composite 6_1 # 5_1 | crossings=12 | Delta=-2 + 7t + -9t^2 + 9t^3 + -9t^4 + 7t^5 + -2t^6
+Case 164: knotted  # composite twist-9 # twist9 | crossings=22 | Delta=-20 + 81t + -121t^2 + 81t^3 + -20t^4
+Case 165: knotted  # composite twist-9 # 6_1 | crossings=18 | Delta=8 + -38t + 61t^2 + -38t^3 + 8t^4
+Case 166: knotted  # composite 7_1 # 7_2 | crossings=14 | Delta=3 + -8t + 11t^2 + -11t^3 + 11t^4 + -11t^5 + 11t^6 + -8t^7 + 3t^8
+Case 167: knotted  # composite 5_1 # 8_1 | crossings=14 | Delta=-3 + 10t + -13t^2 + 13t^3 + -13t^4 + 10t^5 + -3t^6
+Case 168: knotted  # composite 7_2 # 5_1 | crossings=12 | Delta=3 + -8t + 11t^2 + -11t^3 + 11t^4 + -8t^5 + 3t^6
+Case 169: knotted  # composite 8_1 # 8_1 | crossings=18 | Delta=9 + -42t + 67t^2 + -42t^3 + 9t^4
+Case 170: knotted  # composite 5_1 # twist-9 | crossings=16 | Delta=-4 + 13t + -17t^2 + 17t^3 + -17t^4 + 13t^5 + -4t^6
+Case 171: knotted  # composite trefoil # 8_1 | crossings=12 | Delta=-3 + 10t + -13t^2 + 10t^3 + -3t^4
+Case 172: knotted  # composite trefoil # twist-9 | crossings=14 | Delta=-4 + 13t + -17t^2 + 13t^3 + -4t^4
+Case 173: knotted  # composite twist9 # twist-9 | crossings=22 | Delta=-20 + 81t + -121t^2 + 81t^3 + -20t^4
+Case 174: knotted  # composite 7_1 # twist-9 | crossings=18 | Delta=-4 + 13t + -17t^2 + 17t^3 + -17t^4 + 17t^5 + -17t^6 + 13t^7 + -4t^8
+Case 175: knotted  # composite 5_2 # twist-9 | crossings=16 | Delta=-8 + 30t + -43t^2 + 30t^3 + -8t^4
+Case 176: knotted  # composite 7_2 # twist9 | crossings=18 | Delta=15 + -52t + 75t^2 + -52t^3 + 15t^4
+Case 177: knotted  # composite 5_2 # 6_1 | crossings=12 | Delta=-4 + 16t + -23t^2 + 16t^3 + -4t^4
+Case 178: knotted  # composite trefoil # 7_1 | crossings=10 | Delta=1 + -2t + 3t^2 + -3t^3 + 3t^4 + -3t^5 + 3t^6 + -2t^7 + t^8
+Case 179: knotted  # composite 7_2 # 5_2 | crossings=12 | Delta=6 + -19t + 27t^2 + -19t^3 + 6t^4
+Case 180: knotted  # composite 5_1 # figure-8 | crossings=10 | Delta=-1 + 4t + -5t^2 + 5t^3 + -5t^4 + 4t^5 + -1t^6
+Case 181: knotted  # composite figure-8 # trefoil | crossings=8 | Delta=-1 + 4t + -5t^2 + 4t^3 + -1t^4
+Case 182: knotted  # composite 7_1 # trefoil | crossings=10 | Delta=1 + -2t + 3t^2 + -3t^3 + 3t^4 + -3t^5 + 3t^6 + -2t^7 + t^8
+Case 183: knotted  # composite 7_1 # 5_2 | crossings=12 | Delta=2 + -5t + 7t^2 + -7t^3 + 7t^4 + -7t^5 + 7t^6 + -5t^7 + 2t^8
+Case 184: knotted  # composite 8_1 # 6_1 | crossings=16 | Delta=6 + -29t + 47t^2 + -29t^3 + 6t^4
+Case 185: knotted  # composite 8_1 # 7_2 | crossings=16 | Delta=-9 + 36t + -53t^2 + 36t^3 + -9t^4
+Case 186: knotted  # composite 7_1 # 8_1 | crossings=16 | Delta=-3 + 10t + -13t^2 + 13t^3 + -13t^4 + 13t^5 + -13t^6 + 10t^7 + -3t^8
+Case 187: knotted  # composite figure-8 # twist9 | crossings=16 | Delta=-5 + 24t + -37t^2 + 24t^3 + -5t^4
+Case 188: knotted  # composite twist9 # figure-8 | crossings=16 | Delta=-5 + 24t + -37t^2 + 24t^3 + -5t^4
+Case 189: knotted  # composite twist9 # 7_2 | crossings=18 | Delta=15 + -52t + 75t^2 + -52t^3 + 15t^4
+Case 190: knotted  # composite 8_1 # figure-8 | crossings=14 | Delta=3 + -16t + 27t^2 + -16t^3 + 3t^4
+Case 191: knotted  # composite 6_1 # 7_2 | crossings=14 | Delta=-6 + 25t + -37t^2 + 25t^3 + -6t^4
+Case 192: knotted  # composite 7_2 # 7_1 | crossings=14 | Delta=3 + -8t + 11t^2 + -11t^3 + 11t^4 + -11t^5 + 11t^6 + -8t^7 + 3t^8
+Case 193: knotted  # composite twist9 # 5_1 | crossings=16 | Delta=5 + -14t + 19t^2 + -19t^3 + 19t^4 + -14t^5 + 5t^6
+Case 194: knotted  # composite twist9 # twist9 | crossings=22 | Delta=25 + -90t + 131t^2 + -90t^3 + 25t^4
+Case 195: knotted  # composite 8_1 # 7_1 | crossings=16 | Delta=-3 + 10t + -13t^2 + 13t^3 + -13t^4 + 13t^5 + -13t^6 + 10t^7 + -3t^8
+Case 196: knotted  # composite 7_1 # twist9 | crossings=18 | Delta=5 + -14t + 19t^2 + -19t^3 + 19t^4 + -19t^5 + 19t^6 + -14t^7 + 5t^8
+Case 197: knotted  # composite 5_2 # 7_2 | crossings=12 | Delta=6 + -19t + 27t^2 + -19t^3 + 6t^4
+Case 198: knotted  # composite twist-9 # trefoil | crossings=14 | Delta=-4 + 13t + -17t^2 + 13t^3 + -4t^4
+Case 199: knotted  # composite figure-8 # 7_2 | crossings=12 | Delta=-3 + 14t + -21t^2 + 14t^3 + -3t^4
+Case 200: knotted  # composite twist-9 # 5_1 | crossings=16 | Delta=-4 + 13t + -17t^2 + 17t^3 + -17t^4 + 13t^5 + -4t^6
+Case 201: knotted  # composite twist9 # trefoil | crossings=14 | Delta=5 + -14t + 19t^2 + -14t^3 + 5t^4
+Case 202: knotted  # composite twist-9 # 7_2 | crossings=18 | Delta=-12 + 47t + -69t^2 + 47t^3 + -12t^4
+Case 203: knotted  # composite 5_1 # 5_1 | crossings=10 | Delta=1 + -2t + 3t^2 + -4t^3 + 5t^4 + -4t^5 + 3t^6 + -2t^7 + t^8
+Case 204: knotted  # composite figure-8 # 7_1 | crossings=12 | Delta=-1 + 4t + -5t^2 + 5t^3 + -5t^4 + 5t^5 + -5t^6 + 4t^7 + -1t^8
+Case 205: knotted  # composite 8_1 # 5_1 | crossings=14 | Delta=-3 + 10t + -13t^2 + 13t^3 + -13t^4 + 10t^5 + -3t^6
+Case 206: knotted  # composite 8_1 # twist-9 | crossings=20 | Delta=12 + -55t + 87t^2 + -55t^3 + 12t^4
+Case 207: knotted  # composite twist9 # 8_1 | crossings=20 | Delta=-15 + 62t + -93t^2 + 62t^3 + -15t^4
+Case 208: knotted  # composite 6_1 # figure-8 | crossings=12 | Delta=2 + -11t + 19t^2 + -11t^3 + 2t^4
+Case 209: knotted  # composite 6_1 # trefoil # 7_2 | crossings=17 | Delta=-6 + 31t + -68t^2 + 87t^3 + -68t^4 + 31t^5 + -6t^6
+Case 210: knotted  # composite twist-9 # trefoil # 7_1 | crossings=21 | Delta=-4 + 17t + -34t^2 + 47t^3 + -51t^4 + 51t^5 + -51t^6 + 47t^7 + -34t^8 + 17t^9 + -4t^10
+Case 211: knotted  # composite 7_1 # 5_2 # 7_2 | crossings=19 | Delta=6 + -25t + 52t^2 + -71t^3 + 77t^4 + -77t^5 + 77t^6 + -71t^7 + 52t^8 + -25t^9 + 6t^10
+Case 212: knotted  # composite 5_2 # 5_1 # 6_1 | crossings=17 | Delta=-4 + 20t + -43t^2 + 59t^3 + -63t^4 + 59t^5 + -43t^6 + 20t^7 + -4t^8
+Case 213: knotted  # composite 7_2 # 8_1 # 7_1 | crossings=23 | Delta=-9 + 45t + -98t^2 + 134t^3 + -143t^4 + 143t^5 + -143t^6 + 134t^7 + -98t^8 + 45t^9 + -9t^10
+Case 214: knotted  # composite twist-9 # twist-9 # figure-8 | crossings=27 | Delta=-16 + 120t + -345t^2 + 483t^3 + -345t^4 + 120t^5 + -16t^6
+Case 215: knotted  # composite trefoil # 8_1 # figure-8 | crossings=17 | Delta=3 + -19t + 46t^2 + -59t^3 + 46t^4 + -19t^5 + 3t^6
+Case 216: knotted  # composite 5_1 # 7_2 # 5_1 | crossings=17 | Delta=3 + -11t + 22t^2 + -33t^3 + 44t^4 + -49t^5 + 44t^6 + -33t^7 + 22t^8 + -11t^9 + 3t^10
+Case 217: knotted  # composite trefoil # 7_1 # 7_1 | crossings=17 | Delta=1 + -3t + 6t^2 + -9t^3 + 12t^4 + -15t^5 + 18t^6 + -19t^7 + 18t^8 + -15t^9 + 12t^10 + -9t^11 + 6t^12 + -3t^13 + t^14
+Case 218: knotted  # composite trefoil # 5_2 # 8_1 | crossings=17 | Delta=-6 + 29t + -62t^2 + 79t^3 + -62t^4 + 29t^5 + -6t^6
+Case 219: knotted  # composite 7_1 # 8_1 # 5_1 | crossings=21 | Delta=-3 + 13t + -26t^2 + 39t^3 + -52t^4 + 62t^5 + -65t^6 + 62t^7 + -52t^8 + 39t^9 + -26t^10 + 13t^11 + -3t^12
+Case 220: knotted  # composite figure-8 # 7_1 # twist9 | crossings=23 | Delta=-5 + 29t + -66t^2 + 90t^3 + -95t^4 + 95t^5 + -95t^6 + 90t^7 + -66t^8 + 29t^9 + -5t^10
+Case 221: knotted  # composite 6_1 # 8_1 # 5_2 | crossings=21 | Delta=12 + -76t + 193t^2 + -257t^3 + 193t^4 + -76t^5 + 12t^6
+Case 222: knotted  # composite 5_1 # trefoil # 5_1 | crossings=13 | Delta=1 + -3t + 6t^2 + -9t^3 + 12t^4 + -13t^5 + 12t^6 + -9t^7 + 6t^8 + -3t^9 + t^10
+Case 223: knotted  # composite twist9 # 5_2 # 7_1 | crossings=23 | Delta=10 + -43t + 90t^2 + -123t^3 + 133t^4 + -133t^5 + 133t^6 + -123t^7 + 90t^8 + -43t^9 + 10t^10
+Case 224: knotted  # composite 8_1 # trefoil # 5_2 | crossings=17 | Delta=-6 + 29t + -62t^2 + 79t^3 + -62t^4 + 29t^5 + -6t^6
+Case 225: knotted  # composite 5_1 # 6_1 # 6_1 | crossings=19 | Delta=4 + -24t + 57t^2 + -77t^3 + 81t^4 + -77t^5 + 57t^6 + -24t^7 + 4t^8
+Case 226: knotted  # composite 5_1 # 5_2 # trefoil | crossings=13 | Delta=2 + -7t + 14t^2 + -19t^3 + 21t^4 + -19t^5 + 14t^6 + -7t^7 + 2t^8
+Case 227: knotted  # composite 6_1 # figure-8 # 7_2 | crossings=19 | Delta=6 + -43t + 118t^2 + -161t^3 + 118t^4 + -43t^5 + 6t^6
+Case 228: knotted  # composite trefoil # 5_1 # twist9 | crossings=19 | Delta=5 + -19t + 38t^2 + -52t^3 + 57t^4 + -52t^5 + 38t^6 + -19t^7 + 5t^8
+Case 229: knotted  # composite 7_2 # twist-9 # 8_1 | crossings=27 | Delta=36 + -225t + 572t^2 + -765t^3 + 572t^4 + -225t^5 + 36t^6
+Case 230: knotted  # composite 7_1 # twist9 # 6_1 | crossings=25 | Delta=-10 + 53t + -118t^2 + 161t^3 + -171t^4 + 171t^5 + -171t^6 + 161t^7 + -118t^8 + 53t^9 + -10t^10
+Case 231: knotted  # composite 6_1 # trefoil # 5_2 | crossings=15 | Delta=-4 + 20t + -43t^2 + 55t^3 + -43t^4 + 20t^5 + -4t^6
+Case 232: knotted  # composite 6_1 # 5_2 # trefoil | crossings=15 | Delta=-4 + 20t + -43t^2 + 55t^3 + -43t^4 + 20t^5 + -4t^6
+Case 233: knotted  # composite twist-9 # 8_1 # figure-8 | crossings=25 | Delta=-12 + 91t + -264t^2 + 371t^3 + -264t^4 + 91t^5 + -12t^6
+Case 234: knotted  # composite 8_1 # twist9 # 6_1 | crossings=27 | Delta=30 + -199t + 526t^2 + -713t^3 + 526t^4 + -199t^5 + 30t^6
+Case 235: knotted  # composite twist9 # 5_2 # 5_1 | crossings=21 | Delta=10 + -43t + 90t^2 + -123t^3 + 133t^4 + -123t^5 + 90t^6 + -43t^7 + 10t^8
+Case 236: knotted  # composite twist9 # 5_1 # 7_2 | crossings=23 | Delta=15 + -67t + 142t^2 + -194t^3 + 209t^4 + -194t^5 + 142t^6 + -67t^7 + 15t^8
+Case 237: knotted  # composite 7_2 # twist9 # figure-8 | crossings=23 | Delta=-15 + 97t + -246t^2 + 329t^3 + -246t^4 + 97t^5 + -15t^6
+Case 238: knotted  # composite 8_1 # 7_2 # figure-8 | crossings=21 | Delta=9 + -63t + 170t^2 + -231t^3 + 170t^4 + -63t^5 + 9t^6
+Case 239: knotted  # composite twist-9 # 8_1 # 7_2 | crossings=27 | Delta=36 + -225t + 572t^2 + -765t^3 + 572t^4 + -225t^5 + 36t^6
+Case 240: knotted  # composite twist-9 # 8_1 # twist9 | crossings=31 | Delta=60 + -383t + 990t^2 + -1333t^3 + 990t^4 + -383t^5 + 60t^6
+Case 241: knotted  # composite figure-8 # twist9 # figure-8 | crossings=21 | Delta=5 + -39t + 114t^2 + -159t^3 + 114t^4 + -39t^5 + 5t^6
+Case 242: knotted  # composite twist-9 # 7_2 # 7_1 | crossings=25 | Delta=-12 + 59t + -128t^2 + 175t^3 + -187t^4 + 187t^5 + -187t^6 + 175t^7 + -128t^8 + 59t^9 + -12t^10
+Case 243: knotted  # composite 5_2 # 5_2 # 8_1 | crossings=19 | Delta=-12 + 64t + -147t^2 + 191t^3 + -147t^4 + 64t^5 + -12t^6
+Case 244: knotted  # composite trefoil # 7_1 # 5_2 | crossings=15 | Delta=2 + -7t + 14t^2 + -19t^3 + 21t^4 + -21t^5 + 21t^6 + -19t^7 + 14t^8 + -7t^9 + 2t^10
+Case 245: knotted  # composite 6_1 # twist9 # 5_1 | crossings=23 | Delta=-10 + 53t + -118t^2 + 161t^3 + -171t^4 + 161t^5 + -118t^6 + 53t^7 + -10t^8
+Case 246: knotted  # composite 5_2 # trefoil # trefoil | crossings=11 | Delta=2 + -7t + 14t^2 + -17t^3 + 14t^4 + -7t^5 + 2t^6
+Case 247: knotted  # composite 5_1 # twist-9 # twist-9 | crossings=27 | Delta=16 + -88t + 201t^2 + -273t^3 + 289t^4 + -273t^5 + 201t^6 + -88t^7 + 16t^8
+Case 248: knotted  # composite 7_1 # twist9 # 7_1 | crossings=25 | Delta=5 + -19t + 38t^2 + -57t^3 + 76t^4 + -95t^5 + 114t^6 + -123t^7 + 114t^8 + -95t^9 + 76t^10 + -57t^11 + 38t^12 + -19t^13 + 5t^14
+Case 249: knotted  # composite 6_1 # 7_1 # 7_2 | crossings=21 | Delta=-6 + 31t + -68t^2 + 93t^3 + -99t^4 + 99t^5 + -99t^6 + 93t^7 + -68t^8 + 31t^9 + -6t^10
+Case 250: knotted  # composite 8_1 # 5_2 # twist9 | crossings=25 | Delta=-30 + 169t + -402t^2 + 527t^3 + -402t^4 + 169t^5 + -30t^6
+Case 251: knotted  # composite 7_2 # 6_1 # trefoil | crossings=17 | Delta=-6 + 31t + -68t^2 + 87t^3 + -68t^4 + 31t^5 + -6t^6
+Case 252: knotted  # composite twist-9 # figure-8 # trefoil | crossings=19 | Delta=4 + -25t + 60t^2 + -77t^3 + 60t^4 + -25t^5 + 4t^6
+Case 253: knotted  # composite figure-8 # twist-9 # 7_1 | crossings=23 | Delta=4 + -25t + 60t^2 + -81t^3 + 85t^4 + -85t^5 + 85t^6 + -81t^7 + 60t^8 + -25t^9 + 4t^10
+Case 254: knotted  # composite 6_1 # 5_2 # 5_2 | crossings=17 | Delta=-8 + 44t + -102t^2 + 133t^3 + -102t^4 + 44t^5 + -8t^6
+Case 255: knotted  # composite twist9 # 6_1 # twist-9 | crossings=29 | Delta=40 + -262t + 687t^2 + -929t^3 + 687t^4 + -262t^5 + 40t^6
+Case 256: knotted  # composite 6_1 # 6_1 # 6_1 | crossings=21 | Delta=-8 + 60t + -174t^2 + 245t^3 + -174t^4 + 60t^5 + -8t^6
+Case 257: knotted  # composite 8_1 # 5_1 # figure-8 | crossings=19 | Delta=3 + -19t + 46t^2 + -62t^3 + 65t^4 + -62t^5 + 46t^6 + -19t^7 + 3t^8
+Case 258: knotted  # composite 5_1 # 5_2 # 6_1 | crossings=17 | Delta=-4 + 20t + -43t^2 + 59t^3 + -63t^4 + 59t^5 + -43t^6 + 20t^7 + -4t^8
+Case 259: knotted  # composite 5_1 # figure-8 # twist-9 # 6_1 | crossings=28 | Delta=-8 + 70t + -253t^2 + 512t^3 + -695t^4 + 749t^5 + -695t^6 + 512t^7 + -253t^8 + 70t^9 + -8t^10
+Case 260: knotted  # composite 7_1 # 7_2 # 5_2 # twist-9 | crossings=30 | Delta=-24 + 154t + -457t^2 + 852t^3 + -1155t^4 + 1285t^5 + -1309t^6 + 1285t^7 + -1155t^8 + 852t^9 + -457t^10 + 154t^11 + -24t^12
+Case 261: knotted  # composite 7_2 # twist9 # twist-9 # 8_1 | crossings=38 | Delta=180 + -1449t + 5065t^2 + -10098t^3 + 12605t^4 + -10098t^5 + 5065t^6 + -1449t^7 + 180t^8
+Case 262: knotted  # composite 7_2 # twist-9 # 7_2 # trefoil | crossings=28 | Delta=-36 + 237t + -715t^2 + 1306t^3 + -1583t^4 + 1306t^5 + -715t^6 + 237t^7 + -36t^8
+Case 263: knotted  # composite 8_1 # twist-9 # 7_1 # 6_1 | crossings=34 | Delta=-24 + 194t + -667t^2 + 1322t^3 + -1795t^4 + 1965t^5 + -1989t^6 + 1965t^7 + -1795t^8 + 1322t^9 + -667t^10 + 194t^11 + -24t^12
+Case 264: knotted  # composite twist-9 # 5_1 # 5_2 # 5_1 | crossings=26 | Delta=-8 + 46t + -127t^2 + 238t^3 + -357t^4 + 460t^5 + -503t^6 + 460t^7 + -357t^8 + 238t^9 + -127t^10 + 46t^11 + -8t^12
+Case 265: knotted  # composite 7_1 # 7_2 # 5_2 # twist9 | crossings=30 | Delta=30 + -179t + 515t^2 + -948t^3 + 1284t^4 + -1433t^5 + 1463t^6 + -1433t^7 + 1284t^8 + -948t^9 + 515t^10 + -179t^11 + 30t^12
+Case 266: knotted  # composite 6_1 # twist-9 # 5_2 # trefoil | crossings=26 | Delta=16 + -116t + 368t^2 + -687t^3 + 839t^4 + -687t^5 + 368t^6 + -116t^7 + 16t^8
+Case 267: knotted  # composite twist9 # trefoil # 8_1 # twist-9 | crossings=34 | Delta=60 + -443t + 1433t^2 + -2706t^3 + 3313t^4 + -2706t^5 + 1433t^6 + -443t^7 + 60t^8
+Case 268: knotted  # composite 7_1 # twist9 # 7_1 # 7_1 | crossings=32 | Delta=5 + -24t + 62t^2 + -119t^3 + 195t^4 + -290t^5 + 404t^6 + -522t^7 + 617t^8 + -674t^9 + 693t^10 + -674t^11 + 617t^12 + -522t^13 + 404t^14 + -290t^15 + 195t^16 + -119t^17 + 62t^18 + -24t^19 + 5t^20
+Case 269: knotted  # composite twist-9 # twist-9 # twist9 # twist9 | crossings=44 | Delta=400 + -3240t + 11401t^2 + -22842t^3 + 28563t^4 + -22842t^5 + 11401t^6 + -3240t^7 + 400t^8
+Case 270: knotted  # composite 5_2 # twist9 # twist9 # 7_2 | crossings=34 | Delta=150 + -1015t + 3171t^2 + -5934t^3 + 7257t^4 + -5934t^5 + 3171t^6 + -1015t^7 + 150t^8
+Case 271: knotted  # composite 7_2 # 5_2 # 7_1 # 8_1 | crossings=28 | Delta=-18 + 117t + -349t^2 + 652t^3 + -884t^4 + 983t^5 + -1001t^6 + 983t^7 + -884t^8 + 652t^9 + -349t^10 + 117t^11 + -18t^12
+Case 272: knotted  # composite 7_2 # figure-8 # 8_1 # trefoil | crossings=24 | Delta=9 + -72t + 242t^2 + -464t^3 + 571t^4 + -464t^5 + 242t^6 + -72t^7 + 9t^8
+Case 273: knotted  # composite twist-9 # 7_1 # twist-9 # 5_2 | crossings=34 | Delta=32 + -224t + 698t^2 + -1325t^3 + 1799t^4 + -1991t^5 + 2023t^6 + -1991t^7 + 1799t^8 + -1325t^9 + 698t^10 + -224t^11 + 32t^12
+Case 274: knotted  # composite trefoil # 7_2 # 7_2 # 7_2 | crossings=24 | Delta=27 + -162t + 468t^2 + -836t^3 + 1007t^4 + -836t^5 + 468t^6 + -162t^7 + 27t^8
+Case 275: knotted  # composite 7_2 # 7_1 # trefoil # twist9 | crossings=28 | Delta=15 + -82t + 224t^2 + -403t^3 + 545t^4 + -612t^5 + 627t^6 + -612t^7 + 545t^8 + -403t^9 + 224t^10 + -82t^11 + 15t^12
+Case 276: knotted  # composite trefoil # 7_2 # 6_1 # 5_1 | crossings=22 | Delta=-6 + 37t + -105t^2 + 192t^3 + -260t^4 + 285t^5 + -260t^6 + 192t^7 + -105t^8 + 37t^9 + -6t^10
+Case 277: knotted  # composite 7_1 # 8_1 # twist9 # trefoil | crossings=30 | Delta=-15 + 92t + -262t^2 + 479t^3 + -649t^4 + 726t^5 + -741t^6 + 726t^7 + -649t^8 + 479t^9 + -262t^10 + 92t^11 + -15t^12
+Case 278: knotted  # composite 6_1 # 5_2 # 8_1 # 7_1 | crossings=28 | Delta=12 + -88t + 281t^2 + -538t^3 + 731t^4 + -807t^5 + 819t^6 + -807t^7 + 731t^8 + -538t^9 + 281t^10 + -88t^11 + 12t^12
+Case 279: knotted  # composite 5_1 # trefoil # 5_1 # 5_1 | crossings=18 | Delta=1 + -4t + 10t^2 + -19t^3 + 31t^4 + -43t^5 + 52t^6 + -55t^7 + 52t^8 + -43t^9 + 31t^10 + -19t^11 + 10t^12 + -4t^13 + t^14
+Case 280: knotted  # composite twist-9 # 7_2 # trefoil # 5_2 | crossings=26 | Delta=-24 + 154t + -457t^2 + 828t^3 + -1001t^4 + 828t^5 + -457t^6 + 154t^7 + -24t^8
+Case 281: knotted  # composite figure-8 # 6_1 # twist-9 # 8_1 | crossings=32 | Delta=24 + -242t + 1007t^2 + -2244t^3 + 2911t^4 + -2244t^5 + 1007t^6 + -242t^7 + 24t^8
+Case 282: knotted  # composite 8_1 # 5_1 # 5_2 # 5_2 | crossings=24 | Delta=-12 + 76t + -223t^2 + 414t^3 + -561t^4 + 613t^5 + -561t^6 + 414t^7 + -223t^8 + 76t^9 + -12t^10
+Case 283: knotted  # composite 7_2 # twist-9 # 8_1 # 8_1 | crossings=36 | Delta=-108 + 927t + -3399t^2 + 6974t^3 + -8787t^4 + 6974t^5 + -3399t^6 + 927t^7 + -108t^8
+Case 284: knotted  # composite figure-8 # 8_1 # 7_2 # trefoil | crossings=24 | Delta=9 + -72t + 242t^2 + -464t^3 + 571t^4 + -464t^5 + 242t^6 + -72t^7 + 9t^8
+Case 285: knotted  # composite 5_2 # 7_2 # 8_1 # figure-8 | crossings=26 | Delta=18 + -153t + 547t^2 + -1098t^3 + 1373t^4 + -1098t^5 + 547t^6 + -153t^7 + 18t^8
+Case 286: knotted  # composite twist-9 # 5_2 # figure-8 # trefoil | crossings=24 | Delta=8 + -62t + 203t^2 + -384t^3 + 471t^4 + -384t^5 + 203t^6 + -62t^7 + 8t^8
+Case 287: knotted  # composite figure-8 # 5_2 # 7_1 # 8_1 | crossings=26 | Delta=6 + -47t + 155t^2 + -300t^3 + 408t^4 + -449t^5 + 455t^6 + -449t^7 + 408t^8 + -300t^9 + 155t^10 + -47t^11 + 6t^12
+Case 288: knotted  # composite 5_2 # 5_1 # 6_1 # figure-8 | crossings=22 | Delta=4 + -32t + 107t^2 + -208t^3 + 283t^4 + -307t^5 + 283t^6 + -208t^7 + 107t^8 + -32t^9 + 4t^10
+Case 289: knotted  # composite 6_1 # twist9 # twist-9 # twist-9 | crossings=40 | Delta=-160 + 1408t + -5266t^2 + 10947t^3 + -13857t^4 + 10947t^5 + -5266t^6 + 1408t^7 + -160t^8
+Case 290: knotted  # composite 5_1 # figure-8 # 5_2 # 5_1 | crossings=20 | Delta=-2 + 13t + -37t^2 + 70t^3 + -105t^4 + 136t^5 + -149t^6 + 136t^7 + -105t^8 + 70t^9 + -37t^10 + 13t^11 + -2t^12
+Case 291: straightened  # scrambled unknot #1 (grid moves from trivial, n0=7) | crossings=3 | Delta=1
+Case 292: straightened  # scrambled unknot #2 (grid moves from trivial, n0=8) | crossings=1 | Delta=1
+Case 293: straightened  # scrambled unknot #3 (grid moves from trivial, n0=10) | crossings=1 | Delta=1
+Case 294: straightened  # scrambled unknot #4 (grid moves from trivial, n0=10) | crossings=1 | Delta=1
+Case 295: straightened  # scrambled unknot #5 (grid moves from trivial, n0=2) | crossings=0 | Delta=1
+Case 296: straightened  # scrambled unknot #6 (grid moves from trivial, n0=6) | crossings=4 | Delta=1
+Case 297: straightened  # scrambled unknot #7 (grid moves from trivial, n0=10) | crossings=5 | Delta=1
+Case 298: straightened  # scrambled unknot #8 (grid moves from trivial, n0=8) | crossings=1 | Delta=1
+Case 299: straightened  # scrambled unknot #9 (grid moves from trivial, n0=10) | crossings=2 | Delta=1
+Case 300: straightened  # scrambled unknot #10 (grid moves from trivial, n0=3) | crossings=0 | Delta=1
+Case 301: straightened  # scrambled unknot #11 (grid moves from trivial, n0=3) | crossings=0 | Delta=1
+Case 302: straightened  # scrambled unknot #12 (grid moves from trivial, n0=7) | crossings=4 | Delta=1
+Case 303: straightened  # scrambled unknot #13 (grid moves from trivial, n0=10) | crossings=3 | Delta=1
+Case 304: straightened  # scrambled unknot #14 (grid moves from trivial, n0=7) | crossings=2 | Delta=1
+Case 305: straightened  # scrambled unknot #15 (grid moves from trivial, n0=6) | crossings=2 | Delta=1
+Case 306: straightened  # scrambled unknot #16 (grid moves from trivial, n0=7) | crossings=0 | Delta=1
+Case 307: straightened  # scrambled unknot #17 (grid moves from trivial, n0=8) | crossings=2 | Delta=1
+Case 308: straightened  # scrambled unknot #18 (grid moves from trivial, n0=5) | crossings=3 | Delta=1
+Case 309: straightened  # scrambled unknot #19 (grid moves from trivial, n0=8) | crossings=5 | Delta=1
+Case 310: straightened  # scrambled unknot #20 (grid moves from trivial, n0=8) | crossings=3 | Delta=1
+Case 311: straightened  # scrambled unknot #21 (grid moves from trivial, n0=3) | crossings=0 | Delta=1
+Case 312: straightened  # scrambled unknot #22 (grid moves from trivial, n0=8) | crossings=0 | Delta=1
+Case 313: straightened  # scrambled unknot #23 (grid moves from trivial, n0=5) | crossings=2 | Delta=1
+Case 314: straightened  # scrambled unknot #24 (grid moves from trivial, n0=7) | crossings=1 | Delta=1
+Case 315: straightened  # scrambled unknot #25 (grid moves from trivial, n0=6) | crossings=2 | Delta=1
+Case 316: straightened  # scrambled unknot #26 (grid moves from trivial, n0=6) | crossings=0 | Delta=1
+Case 317: straightened  # scrambled unknot #27 (grid moves from trivial, n0=12) | crossings=1 | Delta=1
+Case 318: straightened  # scrambled unknot #28 (grid moves from trivial, n0=4) | crossings=2 | Delta=1
+Case 319: straightened  # scrambled unknot #29 (grid moves from trivial, n0=10) | crossings=2 | Delta=1
+Case 320: straightened  # scrambled unknot #30 (grid moves from trivial, n0=6) | crossings=3 | Delta=1
+Case 321: straightened  # scrambled unknot #31 (grid moves from trivial, n0=4) | crossings=0 | Delta=1
+Case 322: straightened  # scrambled unknot #32 (grid moves from trivial, n0=4) | crossings=1 | Delta=1
+Case 323: straightened  # scrambled unknot #33 (grid moves from trivial, n0=8) | crossings=2 | Delta=1
+Case 324: straightened  # scrambled unknot #34 (grid moves from trivial, n0=4) | crossings=1 | Delta=1
+Case 325: straightened  # scrambled unknot #35 (grid moves from trivial, n0=7) | crossings=4 | Delta=1
+Case 326: straightened  # scrambled unknot #36 (grid moves from trivial, n0=12) | crossings=3 | Delta=1
+Case 327: straightened  # scrambled unknot #37 (grid moves from trivial, n0=5) | crossings=1 | Delta=1
+Case 328: straightened  # scrambled unknot #38 (grid moves from trivial, n0=10) | crossings=0 | Delta=1
+Case 329: straightened  # scrambled unknot #39 (grid moves from trivial, n0=6) | crossings=2 | Delta=1
+Case 330: straightened  # scrambled unknot #40 (grid moves from trivial, n0=7) | crossings=0 | Delta=1
+Case 331: straightened  # scrambled unknot #41 (grid moves from trivial, n0=7) | crossings=2 | Delta=1
+Case 332: straightened  # scrambled unknot #42 (grid moves from trivial, n0=7) | crossings=2 | Delta=1
+Case 333: straightened  # scrambled unknot #43 (grid moves from trivial, n0=6) | crossings=0 | Delta=1
+Case 334: straightened  # scrambled unknot #44 (grid moves from trivial, n0=5) | crossings=2 | Delta=1
+Case 335: straightened  # scrambled unknot #45 (grid moves from trivial, n0=8) | crossings=6 | Delta=1
+Case 336: straightened  # scrambled unknot #46 (grid moves from trivial, n0=7) | crossings=2 | Delta=1
+Case 337: straightened  # scrambled unknot #47 (grid moves from trivial, n0=12) | crossings=1 | Delta=1
+Case 338: straightened  # scrambled unknot #48 (grid moves from trivial, n0=8) | crossings=1 | Delta=1
+Case 339: straightened  # scrambled unknot #49 (grid moves from trivial, n0=5) | crossings=1 | Delta=1
+Case 340: straightened  # scrambled unknot #50 (grid moves from trivial, n0=12) | crossings=0 | Delta=1
+Case 341: straightened  # scrambled unknot #51 (grid moves from trivial, n0=7) | crossings=4 | Delta=1
+Case 342: straightened  # scrambled unknot #52 (grid moves from trivial, n0=7) | crossings=2 | Delta=1
+Case 343: straightened  # scrambled unknot #53 (grid moves from trivial, n0=5) | crossings=1 | Delta=1
+Case 344: straightened  # scrambled unknot #54 (grid moves from trivial, n0=7) | crossings=4 | Delta=1
+Case 345: straightened  # scrambled unknot #55 (grid moves from trivial, n0=8) | crossings=1 | Delta=1
+Case 346: straightened  # scrambled unknot #56 (grid moves from trivial, n0=7) | crossings=2 | Delta=1
+Case 347: straightened  # scrambled unknot #57 (grid moves from trivial, n0=6) | crossings=2 | Delta=1
+Case 348: straightened  # scrambled unknot #58 (grid moves from trivial, n0=5) | crossings=3 | Delta=1
+Case 349: straightened  # scrambled unknot #59 (grid moves from trivial, n0=12) | crossings=5 | Delta=1
+Case 350: straightened  # scrambled unknot #60 (grid moves from trivial, n0=8) | crossings=2 | Delta=1
+Case 351: straightened  # scrambled unknot #61 (grid moves from trivial, n0=5) | crossings=6 | Delta=1
+Case 352: straightened  # scrambled unknot #62 (grid moves from trivial, n0=8) | crossings=2 | Delta=1
+Case 353: straightened  # scrambled unknot #63 (grid moves from trivial, n0=6) | crossings=3 | Delta=1
+Case 354: straightened  # scrambled unknot #64 (grid moves from trivial, n0=3) | crossings=1 | Delta=1
+Case 355: straightened  # scrambled unknot #65 (grid moves from trivial, n0=5) | crossings=1 | Delta=1
+Case 356: straightened  # scrambled unknot #66 (grid moves from trivial, n0=5) | crossings=3 | Delta=1
+Case 357: straightened  # scrambled unknot #67 (grid moves from trivial, n0=8) | crossings=2 | Delta=1
+Case 358: straightened  # scrambled unknot #68 (grid moves from trivial, n0=4) | crossings=1 | Delta=1
+Case 359: straightened  # scrambled unknot #69 (grid moves from trivial, n0=3) | crossings=1 | Delta=1
+Case 360: straightened  # scrambled unknot #70 (grid moves from trivial, n0=5) | crossings=1 | Delta=1
+Case 361: straightened  # scrambled unknot #71 (grid moves from trivial, n0=8) | crossings=2 | Delta=1
+Case 362: straightened  # scrambled unknot #72 (grid moves from trivial, n0=5) | crossings=2 | Delta=1
+Case 363: straightened  # scrambled unknot #73 (grid moves from trivial, n0=12) | crossings=1 | Delta=1
+Case 364: straightened  # scrambled unknot #74 (grid moves from trivial, n0=8) | crossings=1 | Delta=1
+Case 365: straightened  # scrambled unknot #75 (grid moves from trivial, n0=7) | crossings=5 | Delta=1
+Case 366: straightened  # scrambled unknot #76 (grid moves from trivial, n0=6) | crossings=2 | Delta=1
+Case 367: straightened  # scrambled unknot #77 (grid moves from trivial, n0=6) | crossings=2 | Delta=1
+Case 368: straightened  # scrambled unknot #78 (grid moves from trivial, n0=8) | crossings=2 | Delta=1
+Case 369: straightened  # scrambled unknot #79 (grid moves from trivial, n0=10) | crossings=4 | Delta=1
+Case 370: straightened  # scrambled unknot #80 (grid moves from trivial, n0=6) | crossings=1 | Delta=1
+Case 371: straightened  # scrambled unknot #81 (grid moves from trivial, n0=8) | crossings=3 | Delta=1
+Case 372: straightened  # scrambled unknot #82 (grid moves from trivial, n0=10) | crossings=2 | Delta=1
+Case 373: straightened  # scrambled unknot #83 (grid moves from trivial, n0=7) | crossings=2 | Delta=1
+Case 374: straightened  # scrambled unknot #84 (grid moves from trivial, n0=6) | crossings=1 | Delta=1
+Case 375: straightened  # scrambled unknot #85 (grid moves from trivial, n0=12) | crossings=0 | Delta=1
+Case 376: straightened  # scrambled unknot #86 (grid moves from trivial, n0=10) | crossings=3 | Delta=1
+Case 377: straightened  # scrambled unknot #87 (grid moves from trivial, n0=6) | crossings=1 | Delta=1
+Case 378: straightened  # scrambled unknot #88 (grid moves from trivial, n0=12) | crossings=9 | Delta=1
+Case 379: straightened  # scrambled unknot #89 (grid moves from trivial, n0=4) | crossings=1 | Delta=1
+Case 380: straightened  # scrambled unknot #90 (grid moves from trivial, n0=10) | crossings=2 | Delta=1
+Case 381: straightened  # scrambled unknot #91 (grid moves from trivial, n0=7) | crossings=1 | Delta=1
+Case 382: straightened  # scrambled unknot #92 (grid moves from trivial, n0=5) | crossings=1 | Delta=1
+Case 383: straightened  # scrambled unknot #93 (grid moves from trivial, n0=7) | crossings=0 | Delta=1
+Case 384: straightened  # scrambled unknot #94 (grid moves from trivial, n0=10) | crossings=2 | Delta=1
+Case 385: straightened  # scrambled unknot #95 (grid moves from trivial, n0=12) | crossings=5 | Delta=1
+Case 386: straightened  # scrambled unknot #96 (grid moves from trivial, n0=12) | crossings=2 | Delta=1
+Case 387: straightened  # scrambled unknot #97 (grid moves from trivial, n0=12) | crossings=2 | Delta=1
+Case 388: straightened  # scrambled unknot #98 (grid moves from trivial, n0=7) | crossings=2 | Delta=1
+Case 389: straightened  # scrambled unknot #99 (grid moves from trivial, n0=12) | crossings=0 | Delta=1
+Case 390: straightened  # scrambled unknot #100 (grid moves from trivial, n0=5) | crossings=1 | Delta=1
+Case 391: straightened  # scrambled unknot #101 (grid moves from trivial, n0=8) | crossings=8 | Delta=1
+Case 392: straightened  # scrambled unknot #102 (grid moves from trivial, n0=6) | crossings=4 | Delta=1
+Case 393: straightened  # scrambled unknot #103 (grid moves from trivial, n0=7) | crossings=5 | Delta=1
+Case 394: straightened  # scrambled unknot #104 (grid moves from trivial, n0=12) | crossings=8 | Delta=1
+Case 395: straightened  # scrambled unknot #105 (grid moves from trivial, n0=8) | crossings=1 | Delta=1
+Case 396: straightened  # scrambled unknot #106 (grid moves from trivial, n0=6) | crossings=1 | Delta=1
+Case 397: straightened  # scrambled unknot #107 (grid moves from trivial, n0=7) | crossings=2 | Delta=1
+Case 398: straightened  # scrambled unknot #108 (grid moves from trivial, n0=4) | crossings=0 | Delta=1
+Case 399: straightened  # scrambled unknot #109 (grid moves from trivial, n0=10) | crossings=4 | Delta=1
+Case 400: straightened  # scrambled unknot #110 (grid moves from trivial, n0=4) | crossings=2 | Delta=1
+Case 401: straightened  # scrambled unknot #111 (grid moves from trivial, n0=3) | crossings=0 | Delta=1
+Case 402: straightened  # scrambled unknot #112 (grid moves from trivial, n0=8) | crossings=1 | Delta=1
+Case 403: straightened  # scrambled unknot #113 (grid moves from trivial, n0=4) | crossings=1 | Delta=1
+Case 404: straightened  # scrambled unknot #114 (grid moves from trivial, n0=7) | crossings=0 | Delta=1
+Case 405: straightened  # scrambled unknot #115 (grid moves from trivial, n0=8) | crossings=2 | Delta=1
+Case 406: straightened  # scrambled unknot #116 (grid moves from trivial, n0=8) | crossings=1 | Delta=1
+Case 407: straightened  # scrambled unknot #117 (grid moves from trivial, n0=6) | crossings=2 | Delta=1
+Case 408: straightened  # scrambled unknot #118 (grid moves from trivial, n0=7) | crossings=2 | Delta=1
+Case 409: straightened  # scrambled unknot #119 (grid moves from trivial, n0=8) | crossings=4 | Delta=1
+Case 410: straightened  # scrambled unknot #120 (grid moves from trivial, n0=12) | crossings=2 | Delta=1
+Case 411: straightened  # scrambled unknot #121 (grid moves from trivial, n0=7) | crossings=1 | Delta=1
+Case 412: straightened  # scrambled unknot #122 (grid moves from trivial, n0=10) | crossings=7 | Delta=1
+Case 413: straightened  # scrambled unknot #123 (grid moves from trivial, n0=6) | crossings=3 | Delta=1
+Case 414: straightened  # scrambled unknot #124 (grid moves from trivial, n0=12) | crossings=8 | Delta=1
+Case 415: straightened  # scrambled unknot #125 (grid moves from trivial, n0=10) | crossings=1 | Delta=1
+Case 416: straightened  # scrambled unknot #126 (grid moves from trivial, n0=12) | crossings=7 | Delta=1
+Case 417: straightened  # scrambled unknot #127 (grid moves from trivial, n0=5) | crossings=1 | Delta=1
+Case 418: straightened  # scrambled unknot #128 (grid moves from trivial, n0=7) | crossings=4 | Delta=1
+Case 419: straightened  # scrambled unknot #129 (grid moves from trivial, n0=8) | crossings=1 | Delta=1
+Case 420: straightened  # scrambled unknot #130 (grid moves from trivial, n0=8) | crossings=1 | Delta=1
+Case 421: straightened  # scrambled unknot #131 (grid moves from trivial, n0=7) | crossings=1 | Delta=1
+Case 422: straightened  # scrambled unknot #132 (grid moves from trivial, n0=12) | crossings=1 | Delta=1
+Case 423: straightened  # scrambled unknot #133 (grid moves from trivial, n0=5) | crossings=1 | Delta=1
+Case 424: straightened  # scrambled unknot #134 (grid moves from trivial, n0=12) | crossings=7 | Delta=1
+Case 425: straightened  # scrambled unknot #135 (grid moves from trivial, n0=6) | crossings=1 | Delta=1
+Case 426: straightened  # scrambled unknot #136 (grid moves from trivial, n0=5) | crossings=1 | Delta=1
+Case 427: straightened  # scrambled unknot #137 (grid moves from trivial, n0=5) | crossings=2 | Delta=1
+Case 428: straightened  # scrambled unknot #138 (grid moves from trivial, n0=12) | crossings=1 | Delta=1
+Case 429: straightened  # scrambled unknot #139 (grid moves from trivial, n0=10) | crossings=2 | Delta=1
+Case 430: straightened  # scrambled unknot #140 (grid moves from trivial, n0=6) | crossings=4 | Delta=1
+Case 431: straightened  # scrambled unknot #141 (grid moves from trivial, n0=8) | crossings=8 | Delta=1
+Case 432: straightened  # scrambled unknot #142 (grid moves from trivial, n0=6) | crossings=0 | Delta=1
+Case 433: straightened  # scrambled unknot #143 (grid moves from trivial, n0=5) | crossings=3 | Delta=1
+Case 434: straightened  # scrambled unknot #144 (grid moves from trivial, n0=10) | crossings=3 | Delta=1
+Case 435: straightened  # scrambled unknot #145 (grid moves from trivial, n0=10) | crossings=2 | Delta=1
+Case 436: straightened  # scrambled unknot #146 (grid moves from trivial, n0=4) | crossings=2 | Delta=1
+Case 437: straightened  # scrambled unknot #147 (grid moves from trivial, n0=5) | crossings=1 | Delta=1
+Case 438: straightened  # scrambled unknot #148 (grid moves from trivial, n0=6) | crossings=2 | Delta=1
+Case 439: straightened  # scrambled unknot #149 (grid moves from trivial, n0=8) | crossings=1 | Delta=1
+Case 440: straightened  # scrambled unknot #150 (grid moves from trivial, n0=6) | crossings=2 | Delta=1
+Case 441: knotted  # scrambled known knot #1 (base n=9 Delta=-1 + 3t + -1t^2, grid moves preserve type) | crossings=10 | Delta=-1 + 3t + -1t^2
+Case 442: knotted  # scrambled known knot #2 (base n=10 Delta=-1 + 3t + -1t^2, grid moves preserve type) | crossings=11 | Delta=-1 + 3t + -1t^2
+Case 443: knotted  # scrambled known knot #3 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=3 | Delta=1 + -1t + t^2
+Case 444: knotted  # scrambled known knot #4 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=13 | Delta=1 + -1t + t^2
+Case 445: knotted  # scrambled known knot #5 (base n=9 Delta=1 + -1t + t^2 + -1t^3 + t^4, grid moves preserve type) | crossings=12 | Delta=1 + -1t + t^2 + -1t^3 + t^4
+Case 446: knotted  # scrambled known knot #6 (base n=7 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=4 | Delta=1 + -1t + t^2
+Case 447: knotted  # scrambled known knot #7 (base n=9 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=11 | Delta=1 + -1t + t^2
+Case 448: knotted  # scrambled known knot #8 (base n=7 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=5 | Delta=1 + -1t + t^2
+Case 449: knotted  # scrambled known knot #9 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=15 | Delta=1 + -1t + t^2
+Case 450: knotted  # scrambled known knot #10 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=6 | Delta=1 + -1t + t^2
+Case 451: knotted  # scrambled known knot #11 (base n=7 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=3 | Delta=1 + -1t + t^2
+Case 452: knotted  # scrambled known knot #12 (base n=9 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=5 | Delta=1 + -1t + t^2
+Case 453: knotted  # scrambled known knot #13 (base n=9 Delta=-1 + 3t + -1t^2, grid moves preserve type) | crossings=6 | Delta=-1 + 3t + -1t^2
+Case 454: knotted  # scrambled known knot #14 (base n=10 Delta=-1 + 3t + -1t^2, grid moves preserve type) | crossings=8 | Delta=-1 + 3t + -1t^2
+Case 455: knotted  # scrambled known knot #15 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=10 | Delta=1 + -1t + t^2
+Case 456: knotted  # scrambled known knot #16 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=17 | Delta=1 + -1t + t^2
+Case 457: knotted  # scrambled known knot #17 (base n=9 Delta=1 + -1t + t^2 + -1t^3 + t^4, grid moves preserve type) | crossings=8 | Delta=1 + -1t + t^2 + -1t^3 + t^4
+Case 458: knotted  # scrambled known knot #18 (base n=7 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=3 | Delta=1 + -1t + t^2
+Case 459: knotted  # scrambled known knot #19 (base n=9 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=9 | Delta=1 + -1t + t^2
+Case 460: knotted  # scrambled known knot #20 (base n=7 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=3 | Delta=1 + -1t + t^2
+Case 461: knotted  # scrambled known knot #21 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=7 | Delta=1 + -1t + t^2
+Case 462: knotted  # scrambled known knot #22 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=14 | Delta=1 + -1t + t^2
+Case 463: knotted  # scrambled known knot #23 (base n=7 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=3 | Delta=1 + -1t + t^2
+Case 464: knotted  # scrambled known knot #24 (base n=9 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=6 | Delta=1 + -1t + t^2
+Case 465: knotted  # scrambled known knot #25 (base n=9 Delta=-1 + 3t + -1t^2, grid moves preserve type) | crossings=13 | Delta=-1 + 3t + -1t^2
+Case 466: knotted  # scrambled known knot #26 (base n=10 Delta=-1 + 3t + -1t^2, grid moves preserve type) | crossings=14 | Delta=-1 + 3t + -1t^2
+Case 467: knotted  # scrambled known knot #27 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=6 | Delta=1 + -1t + t^2
+Case 468: knotted  # scrambled known knot #28 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=10 | Delta=1 + -1t + t^2
+Case 469: knotted  # scrambled known knot #29 (base n=9 Delta=1 + -1t + t^2 + -1t^3 + t^4, grid moves preserve type) | crossings=9 | Delta=1 + -1t + t^2 + -1t^3 + t^4
+Case 470: knotted  # scrambled known knot #30 (base n=7 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=4 | Delta=1 + -1t + t^2
+Case 471: knotted  # scrambled known knot #31 (base n=9 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=11 | Delta=1 + -1t + t^2
+Case 472: knotted  # scrambled known knot #32 (base n=7 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=6 | Delta=1 + -1t + t^2
+Case 473: knotted  # scrambled known knot #33 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=11 | Delta=1 + -1t + t^2
+Case 474: knotted  # scrambled known knot #34 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=13 | Delta=1 + -1t + t^2
+Case 475: knotted  # scrambled known knot #35 (base n=7 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=4 | Delta=1 + -1t + t^2
+Case 476: knotted  # scrambled known knot #36 (base n=9 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=4 | Delta=1 + -1t + t^2
+Case 477: knotted  # scrambled known knot #37 (base n=9 Delta=-1 + 3t + -1t^2, grid moves preserve type) | crossings=8 | Delta=-1 + 3t + -1t^2
+Case 478: knotted  # scrambled known knot #38 (base n=10 Delta=-1 + 3t + -1t^2, grid moves preserve type) | crossings=11 | Delta=-1 + 3t + -1t^2
+Case 479: knotted  # scrambled known knot #39 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=12 | Delta=1 + -1t + t^2
+Case 480: knotted  # scrambled known knot #40 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=10 | Delta=1 + -1t + t^2
+Case 481: knotted  # scrambled known knot #41 (base n=9 Delta=1 + -1t + t^2 + -1t^3 + t^4, grid moves preserve type) | crossings=12 | Delta=1 + -1t + t^2 + -1t^3 + t^4
+Case 482: knotted  # scrambled known knot #42 (base n=7 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=5 | Delta=1 + -1t + t^2
+Case 483: knotted  # scrambled known knot #43 (base n=9 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=7 | Delta=1 + -1t + t^2
+Case 484: knotted  # scrambled known knot #44 (base n=7 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=7 | Delta=1 + -1t + t^2
+Case 485: knotted  # scrambled known knot #45 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=13 | Delta=1 + -1t + t^2
+Case 486: knotted  # scrambled known knot #46 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=4 | Delta=1 + -1t + t^2
+Case 487: knotted  # scrambled known knot #47 (base n=7 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=3 | Delta=1 + -1t + t^2
+Case 488: knotted  # scrambled known knot #48 (base n=9 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=9 | Delta=1 + -1t + t^2
+Case 489: knotted  # scrambled known knot #49 (base n=9 Delta=-1 + 3t + -1t^2, grid moves preserve type) | crossings=9 | Delta=-1 + 3t + -1t^2
+Case 490: knotted  # scrambled known knot #50 (base n=10 Delta=-1 + 3t + -1t^2, grid moves preserve type) | crossings=8 | Delta=-1 + 3t + -1t^2
+Case 491: knotted  # scrambled known knot #51 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=5 | Delta=1 + -1t + t^2
+Case 492: knotted  # scrambled known knot #52 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=16 | Delta=1 + -1t + t^2
+Case 493: knotted  # scrambled known knot #53 (base n=9 Delta=1 + -1t + t^2 + -1t^3 + t^4, grid moves preserve type) | crossings=6 | Delta=1 + -1t + t^2 + -1t^3 + t^4
+Case 494: knotted  # scrambled known knot #54 (base n=7 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=3 | Delta=1 + -1t + t^2
+Case 495: knotted  # scrambled known knot #55 (base n=9 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=6 | Delta=1 + -1t + t^2
+Case 496: knotted  # scrambled known knot #56 (base n=7 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=7 | Delta=1 + -1t + t^2
+Case 497: knotted  # scrambled known knot #57 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=14 | Delta=1 + -1t + t^2
+Case 498: knotted  # scrambled known knot #58 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=5 | Delta=1 + -1t + t^2
+Case 499: knotted  # scrambled known knot #59 (base n=7 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=5 | Delta=1 + -1t + t^2
+Case 500: knotted  # scrambled known knot #60 (base n=9 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=4 | Delta=1 + -1t + t^2
+Case 501: knotted  # scrambled known knot #61 (base n=9 Delta=-1 + 3t + -1t^2, grid moves preserve type) | crossings=7 | Delta=-1 + 3t + -1t^2
+Case 502: knotted  # scrambled known knot #62 (base n=10 Delta=-1 + 3t + -1t^2, grid moves preserve type) | crossings=18 | Delta=-1 + 3t + -1t^2
+Case 503: knotted  # scrambled known knot #63 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=6 | Delta=1 + -1t + t^2
+Case 504: knotted  # scrambled known knot #64 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=11 | Delta=1 + -1t + t^2
+Case 505: knotted  # scrambled known knot #65 (base n=9 Delta=1 + -1t + t^2 + -1t^3 + t^4, grid moves preserve type) | crossings=13 | Delta=1 + -1t + t^2 + -1t^3 + t^4
+Case 506: knotted  # scrambled known knot #66 (base n=7 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=3 | Delta=1 + -1t + t^2
+Case 507: knotted  # scrambled known knot #67 (base n=9 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=11 | Delta=1 + -1t + t^2
+Case 508: knotted  # scrambled known knot #68 (base n=7 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=3 | Delta=1 + -1t + t^2
+Case 509: knotted  # scrambled known knot #69 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=13 | Delta=1 + -1t + t^2
+Case 510: knotted  # scrambled known knot #70 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=8 | Delta=1 + -1t + t^2
+Case 511: knotted  # scrambled known knot #71 (base n=7 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=6 | Delta=1 + -1t + t^2
+Case 512: knotted  # scrambled known knot #72 (base n=9 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=4 | Delta=1 + -1t + t^2
+Case 513: knotted  # scrambled known knot #73 (base n=9 Delta=-1 + 3t + -1t^2, grid moves preserve type) | crossings=6 | Delta=-1 + 3t + -1t^2
+Case 514: knotted  # scrambled known knot #74 (base n=10 Delta=-1 + 3t + -1t^2, grid moves preserve type) | crossings=7 | Delta=-1 + 3t + -1t^2
+Case 515: knotted  # scrambled known knot #75 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=7 | Delta=1 + -1t + t^2
+Case 516: knotted  # scrambled known knot #76 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=11 | Delta=1 + -1t + t^2
+Case 517: knotted  # scrambled known knot #77 (base n=9 Delta=1 + -1t + t^2 + -1t^3 + t^4, grid moves preserve type) | crossings=10 | Delta=1 + -1t + t^2 + -1t^3 + t^4
+Case 518: knotted  # scrambled known knot #78 (base n=7 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=6 | Delta=1 + -1t + t^2
+Case 519: knotted  # scrambled known knot #79 (base n=9 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=14 | Delta=1 + -1t + t^2
+Case 520: knotted  # scrambled known knot #80 (base n=7 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=4 | Delta=1 + -1t + t^2
+Case 521: knotted  # scrambled known knot #81 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=10 | Delta=1 + -1t + t^2
+Case 522: knotted  # scrambled known knot #82 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=8 | Delta=1 + -1t + t^2
+Case 523: knotted  # scrambled known knot #83 (base n=7 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=9 | Delta=1 + -1t + t^2
+Case 524: knotted  # scrambled known knot #84 (base n=9 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=4 | Delta=1 + -1t + t^2
+Case 525: knotted  # scrambled known knot #85 (base n=9 Delta=-1 + 3t + -1t^2, grid moves preserve type) | crossings=9 | Delta=-1 + 3t + -1t^2
+Case 526: knotted  # scrambled known knot #86 (base n=10 Delta=-1 + 3t + -1t^2, grid moves preserve type) | crossings=10 | Delta=-1 + 3t + -1t^2
+Case 527: knotted  # scrambled known knot #87 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=8 | Delta=1 + -1t + t^2
+Case 528: knotted  # scrambled known knot #88 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=14 | Delta=1 + -1t + t^2
+Case 529: knotted  # scrambled known knot #89 (base n=9 Delta=1 + -1t + t^2 + -1t^3 + t^4, grid moves preserve type) | crossings=7 | Delta=1 + -1t + t^2 + -1t^3 + t^4
+Case 530: knotted  # scrambled known knot #90 (base n=7 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=8 | Delta=1 + -1t + t^2
+Case 531: knotted  # scrambled known knot #91 (base n=9 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=13 | Delta=1 + -1t + t^2
+Case 532: knotted  # scrambled known knot #92 (base n=7 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=4 | Delta=1 + -1t + t^2
+Case 533: knotted  # scrambled known knot #93 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=12 | Delta=1 + -1t + t^2
+Case 534: knotted  # scrambled known knot #94 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=12 | Delta=1 + -1t + t^2
+Case 535: knotted  # scrambled known knot #95 (base n=7 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=7 | Delta=1 + -1t + t^2
+Case 536: knotted  # scrambled known knot #96 (base n=9 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=4 | Delta=1 + -1t + t^2
+Case 537: knotted  # scrambled known knot #97 (base n=9 Delta=-1 + 3t + -1t^2, grid moves preserve type) | crossings=6 | Delta=-1 + 3t + -1t^2
+Case 538: knotted  # scrambled known knot #98 (base n=10 Delta=-1 + 3t + -1t^2, grid moves preserve type) | crossings=14 | Delta=-1 + 3t + -1t^2
+Case 539: knotted  # scrambled known knot #99 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=8 | Delta=1 + -1t + t^2
+Case 540: knotted  # scrambled known knot #100 (base n=10 Delta=1 + -1t + t^2, grid moves preserve type) | crossings=10 | Delta=1 + -1t + t^2
+Case 541: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 542: unknown  # random grid n=9 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 543: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=0 | Delta=1
+Case 544: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=3 | Delta=1
+Case 545: knotted  # random grid n=10 (Delta=1 + -1t + t^2) | crossings=18 | Delta=1 + -1t + t^2
+Case 546: unknown  # random grid n=10 (Delta=1, ground truth unknown) | crossings=12 | Delta=1
+Case 547: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=1 | Delta=1
+Case 548: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=3 | Delta=1
+Case 549: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 550: unknown  # random grid n=12 (Delta=1, ground truth unknown) | crossings=13 | Delta=1
+Case 551: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=5 | Delta=1
+Case 552: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=3 | Delta=1
+Case 553: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 554: unknown  # random grid n=10 (Delta=1, ground truth unknown) | crossings=8 | Delta=1
+Case 555: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 556: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 557: knotted  # random grid n=9 (Delta=1 + -1t + t^2) | crossings=7 | Delta=1 + -1t + t^2
+Case 558: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=5 | Delta=1
+Case 559: unknown  # random grid n=11 (Delta=1, ground truth unknown) | crossings=14 | Delta=1
+Case 560: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 561: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=11 | Delta=1
+Case 562: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=10 | Delta=1
+Case 563: unknown  # random grid n=11 (Delta=1, ground truth unknown) | crossings=9 | Delta=1
+Case 564: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=6 | Delta=1
+Case 565: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 566: unknown  # random grid n=11 (Delta=1, ground truth unknown) | crossings=17 | Delta=1
+Case 567: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=1 | Delta=1
+Case 568: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=12 | Delta=1
+Case 569: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=12 | Delta=1
+Case 570: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=1 | Delta=1
+Case 571: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=5 | Delta=1
+Case 572: unknown  # random grid n=9 (Delta=1, ground truth unknown) | crossings=8 | Delta=1
+Case 573: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=0 | Delta=1
+Case 574: unknown  # random grid n=9 (Delta=1, ground truth unknown) | crossings=3 | Delta=1
+Case 575: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=1 | Delta=1
+Case 576: knotted  # random grid n=8 (Delta=1 + -1t + t^2) | crossings=6 | Delta=1 + -1t + t^2
+Case 577: unknown  # random grid n=12 (Delta=1, ground truth unknown) | crossings=12 | Delta=1
+Case 578: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 579: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=3 | Delta=1
+Case 580: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 581: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=3 | Delta=1
+Case 582: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=0 | Delta=1
+Case 583: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=1 | Delta=1
+Case 584: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=1 | Delta=1
+Case 585: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=3 | Delta=1
+Case 586: unknown  # random grid n=10 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 587: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=7 | Delta=1
+Case 588: knotted  # random grid n=12 (Delta=1 + -1t + t^2) | crossings=12 | Delta=1 + -1t + t^2
+Case 589: knotted  # random grid n=9 (Delta=1 + -1t + t^2) | crossings=6 | Delta=1 + -1t + t^2
+Case 590: unknown  # random grid n=9 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 591: unknown  # random grid n=10 (Delta=1, ground truth unknown) | crossings=6 | Delta=1
+Case 592: knotted  # random grid n=12 (Delta=1 + -1t + t^2) | crossings=15 | Delta=1 + -1t + t^2
+Case 593: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 594: knotted  # random grid n=11 (Delta=1 + -1t + t^2 + -1t^3 + t^4) | crossings=13 | Delta=1 + -1t + t^2 + -1t^3 + t^4
+Case 595: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 596: unknown  # random grid n=11 (Delta=1, ground truth unknown) | crossings=7 | Delta=1
+Case 597: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 598: knotted  # random grid n=12 (Delta=2 + -3t + 2t^2) | crossings=5 | Delta=2 + -3t + 2t^2
+Case 599: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 600: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=3 | Delta=1
+Case 601: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=5 | Delta=1
+Case 602: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=1 | Delta=1
+Case 603: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=5 | Delta=1
+Case 604: unknown  # random grid n=10 (Delta=1, ground truth unknown) | crossings=6 | Delta=1
+Case 605: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=6 | Delta=1
+Case 606: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=6 | Delta=1
+Case 607: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 608: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 609: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=9 | Delta=1
+Case 610: unknown  # random grid n=9 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 611: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 612: unknown  # random grid n=11 (Delta=1, ground truth unknown) | crossings=11 | Delta=1
+Case 613: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 614: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=3 | Delta=1
+Case 615: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=6 | Delta=1
+Case 616: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=6 | Delta=1
+Case 617: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=7 | Delta=1
+Case 618: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=5 | Delta=1
+Case 619: knotted  # random grid n=10 (Delta=1 + -1t + t^2) | crossings=11 | Delta=1 + -1t + t^2
+Case 620: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=3 | Delta=1
+Case 621: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=1 | Delta=1
+Case 622: unknown  # random grid n=9 (Delta=1, ground truth unknown) | crossings=10 | Delta=1
+Case 623: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 624: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 625: unknown  # random grid n=9 (Delta=1, ground truth unknown) | crossings=12 | Delta=1
+Case 626: knotted  # random grid n=12 (Delta=2 + -3t + 2t^2) | crossings=19 | Delta=2 + -3t + 2t^2
+Case 627: unknown  # random grid n=11 (Delta=1, ground truth unknown) | crossings=11 | Delta=1
+Case 628: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=8 | Delta=1
+Case 629: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 630: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 631: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=3 | Delta=1
+Case 632: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 633: unknown  # random grid n=11 (Delta=1, ground truth unknown) | crossings=5 | Delta=1
+Case 634: unknown  # random grid n=11 (Delta=1, ground truth unknown) | crossings=11 | Delta=1
+Case 635: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=3 | Delta=1
+Case 636: unknown  # random grid n=10 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 637: unknown  # random grid n=9 (Delta=1, ground truth unknown) | crossings=9 | Delta=1
+Case 638: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=3 | Delta=1
+Case 639: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=7 | Delta=1
+Case 640: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 641: unknown  # random grid n=10 (Delta=1, ground truth unknown) | crossings=9 | Delta=1
+Case 642: unknown  # random grid n=10 (Delta=1, ground truth unknown) | crossings=7 | Delta=1
+Case 643: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=6 | Delta=1
+Case 644: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=1 | Delta=1
+Case 645: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=3 | Delta=1
+Case 646: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=8 | Delta=1
+Case 647: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 648: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 649: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=7 | Delta=1
+Case 650: unknown  # random grid n=12 (Delta=1, ground truth unknown) | crossings=7 | Delta=1
+Case 651: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 652: knotted  # random grid n=11 (Delta=1 + -1t + t^2) | crossings=13 | Delta=1 + -1t + t^2
+Case 653: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=3 | Delta=1
+Case 654: unknown  # random grid n=9 (Delta=1, ground truth unknown) | crossings=10 | Delta=1
+Case 655: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=7 | Delta=1
+Case 656: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 657: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 658: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=1 | Delta=1
+Case 659: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 660: unknown  # random grid n=12 (Delta=1, ground truth unknown) | crossings=6 | Delta=1
+Case 661: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=8 | Delta=1
+Case 662: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 663: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 664: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=3 | Delta=1
+Case 665: unknown  # random grid n=10 (Delta=1, ground truth unknown) | crossings=5 | Delta=1
+Case 666: knotted  # random grid n=10 (Delta=1 + -1t + t^2) | crossings=9 | Delta=1 + -1t + t^2
+Case 667: unknown  # random grid n=12 (Delta=1, ground truth unknown) | crossings=5 | Delta=1
+Case 668: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=1 | Delta=1
+Case 669: unknown  # random grid n=9 (Delta=1, ground truth unknown) | crossings=5 | Delta=1
+Case 670: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 671: knotted  # random grid n=6 (Delta=1 + -1t + t^2) | crossings=5 | Delta=1 + -1t + t^2
+Case 672: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 673: knotted  # random grid n=7 (Delta=1 + -1t + t^2 + -1t^3 + t^4) | crossings=8 | Delta=1 + -1t + t^2 + -1t^3 + t^4
+Case 674: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=0 | Delta=1
+Case 675: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=5 | Delta=1
+Case 676: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 677: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=1 | Delta=1
+Case 678: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 679: unknown  # random grid n=9 (Delta=1, ground truth unknown) | crossings=9 | Delta=1
+Case 680: unknown  # random grid n=9 (Delta=1, ground truth unknown) | crossings=14 | Delta=1
+Case 681: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=10 | Delta=1
+Case 682: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 683: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 684: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=6 | Delta=1
+Case 685: unknown  # random grid n=9 (Delta=1, ground truth unknown) | crossings=6 | Delta=1
+Case 686: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 687: unknown  # random grid n=10 (Delta=1, ground truth unknown) | crossings=11 | Delta=1
+Case 688: unknown  # random grid n=11 (Delta=1, ground truth unknown) | crossings=8 | Delta=1
+Case 689: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 690: unknown  # random grid n=9 (Delta=1, ground truth unknown) | crossings=8 | Delta=1
+Case 691: unknown  # random grid n=10 (Delta=1, ground truth unknown) | crossings=7 | Delta=1
+Case 692: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=5 | Delta=1
+Case 693: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=0 | Delta=1
+Case 694: unknown  # random grid n=12 (Delta=1, ground truth unknown) | crossings=20 | Delta=1
+Case 695: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=1 | Delta=1
+Case 696: unknown  # random grid n=12 (Delta=1, ground truth unknown) | crossings=20 | Delta=1
+Case 697: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=3 | Delta=1
+Case 698: knotted  # random grid n=10 (Delta=1 + -1t + t^2) | crossings=13 | Delta=1 + -1t + t^2
+Case 699: unknown  # random grid n=9 (Delta=1, ground truth unknown) | crossings=6 | Delta=1
+Case 700: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=1 | Delta=1
+Case 701: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 702: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=0 | Delta=1
+Case 703: unknown  # random grid n=9 (Delta=1, ground truth unknown) | crossings=5 | Delta=1
+Case 704: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=3 | Delta=1
+Case 705: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 706: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=0 | Delta=1
+Case 707: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 708: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 709: unknown  # random grid n=10 (Delta=1, ground truth unknown) | crossings=8 | Delta=1
+Case 710: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=6 | Delta=1
+Case 711: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=6 | Delta=1
+Case 712: unknown  # random grid n=12 (Delta=1, ground truth unknown) | crossings=13 | Delta=1
+Case 713: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=5 | Delta=1
+Case 714: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=5 | Delta=1
+Case 715: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 716: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=3 | Delta=1
+Case 717: knotted  # random grid n=11 (Delta=2 + -3t + 2t^2) | crossings=9 | Delta=2 + -3t + 2t^2
+Case 718: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=0 | Delta=1
+Case 719: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 720: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=5 | Delta=1
+Case 721: unknown  # random grid n=10 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 722: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=3 | Delta=1
+Case 723: knotted  # random grid n=11 (Delta=2 + -3t + 2t^2) | crossings=15 | Delta=2 + -3t + 2t^2
+Case 724: unknown  # random grid n=10 (Delta=1, ground truth unknown) | crossings=8 | Delta=1
+Case 725: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 726: unknown  # random grid n=11 (Delta=1, ground truth unknown) | crossings=6 | Delta=1
+Case 727: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 728: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=6 | Delta=1
+Case 729: knotted  # random grid n=9 (Delta=1 + -1t + t^2) | crossings=12 | Delta=1 + -1t + t^2
+Case 730: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 731: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=7 | Delta=1
+Case 732: unknown  # random grid n=12 (Delta=1, ground truth unknown) | crossings=10 | Delta=1
+Case 733: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=5 | Delta=1
+Case 734: unknown  # random grid n=9 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 735: knotted  # random grid n=8 (Delta=1 + -1t + t^2) | crossings=9 | Delta=1 + -1t + t^2
+Case 736: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=0 | Delta=1
+Case 737: unknown  # random grid n=10 (Delta=1, ground truth unknown) | crossings=6 | Delta=1
+Case 738: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=1 | Delta=1
+Case 739: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=7 | Delta=1
+Case 740: unknown  # random grid n=11 (Delta=1, ground truth unknown) | crossings=7 | Delta=1
+Case 741: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=3 | Delta=1
+Case 742: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=6 | Delta=1
+Case 743: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=5 | Delta=1
+Case 744: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=3 | Delta=1
+Case 745: knotted  # random grid n=7 (Delta=1 + -1t + t^2) | crossings=7 | Delta=1 + -1t + t^2
+Case 746: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 747: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=0 | Delta=1
+Case 748: knotted  # random grid n=12 (Delta=1 + -1t + t^2) | crossings=11 | Delta=1 + -1t + t^2
+Case 749: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 750: unknown  # random grid n=10 (Delta=1, ground truth unknown) | crossings=13 | Delta=1
+Case 751: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 752: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 753: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=1 | Delta=1
+Case 754: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 755: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=3 | Delta=1
+Case 756: unknown  # random grid n=10 (Delta=1, ground truth unknown) | crossings=9 | Delta=1
+Case 757: unknown  # random grid n=11 (Delta=1, ground truth unknown) | crossings=11 | Delta=1
+Case 758: unknown  # random grid n=11 (Delta=1, ground truth unknown) | crossings=11 | Delta=1
+Case 759: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 760: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=0 | Delta=1
+Case 761: knotted  # random grid n=10 (Delta=1 + -1t + t^2) | crossings=8 | Delta=1 + -1t + t^2
+Case 762: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 763: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=5 | Delta=1
+Case 764: knotted  # random grid n=12 (Delta=1 + -1t + t^2) | crossings=11 | Delta=1 + -1t + t^2
+Case 765: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=1 | Delta=1
+Case 766: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=0 | Delta=1
+Case 767: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=0 | Delta=1
+Case 768: unknown  # random grid n=10 (Delta=1, ground truth unknown) | crossings=6 | Delta=1
+Case 769: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=1 | Delta=1
+Case 770: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 771: unknown  # random grid n=12 (Delta=1, ground truth unknown) | crossings=13 | Delta=1
+Case 772: unknown  # random grid n=10 (Delta=1, ground truth unknown) | crossings=6 | Delta=1
+Case 773: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 774: knotted  # random grid n=11 (Delta=1 + -1t + t^2) | crossings=12 | Delta=1 + -1t + t^2
+Case 775: unknown  # random grid n=6 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 776: unknown  # random grid n=9 (Delta=1, ground truth unknown) | crossings=11 | Delta=1
+Case 777: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 778: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=3 | Delta=1
+Case 779: unknown  # random grid n=11 (Delta=1, ground truth unknown) | crossings=5 | Delta=1
+Case 780: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=6 | Delta=1
+Case 781: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=7 | Delta=1
+Case 782: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=4 | Delta=1
+Case 783: unknown  # random grid n=8 (Delta=1, ground truth unknown) | crossings=7 | Delta=1
+Case 784: unknown  # random grid n=9 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 785: unknown  # random grid n=5 (Delta=1, ground truth unknown) | crossings=2 | Delta=1
+Case 786: unknown  # random grid n=10 (Delta=1, ground truth unknown) | crossings=8 | Delta=1
+Case 787: unknown  # random grid n=11 (Delta=1, ground truth unknown) | crossings=13 | Delta=1
+Case 788: unknown  # random grid n=7 (Delta=1, ground truth unknown) | crossings=1 | Delta=1
+Case 789: unknown  # random grid n=10 (Delta=1, ground truth unknown) | crossings=8 | Delta=1
+Case 790: unknown  # random grid n=11 (Delta=1, ground truth unknown) | crossings=6 | Delta=1
+Case 791: unknown  # dense large grid n=58 (ground truth unknown) | crossings=305
+Case 792: unknown  # dense large grid n=55 (ground truth unknown) | crossings=338
+Case 793: unknown  # dense large grid n=25 (ground truth unknown) | crossings=64
+Case 794: unknown  # dense large grid n=45 (ground truth unknown) | crossings=209
+Case 795: unknown  # dense large grid n=50 (ground truth unknown) | crossings=248
+Case 796: unknown  # dense large grid n=45 (ground truth unknown) | crossings=217
+Case 797: unknown  # dense large grid n=35 (ground truth unknown) | crossings=148
+Case 798: unknown  # dense large grid n=25 (ground truth unknown) | crossings=65
+Case 799: unknown  # dense large grid n=50 (ground truth unknown) | crossings=247
+Case 800: unknown  # dense large grid n=55 (ground truth unknown) | crossings=275
+Case 801: unknown  # dense large grid n=55 (ground truth unknown) | crossings=276
+Case 802: unknown  # dense large grid n=58 (ground truth unknown) | crossings=458
+Case 803: unknown  # dense large grid n=30 (ground truth unknown) | crossings=94
+Case 804: unknown  # dense large grid n=58 (ground truth unknown) | crossings=349
+Case 805: unknown  # dense large grid n=35 (ground truth unknown) | crossings=135
+Case 806: unknown  # dense large grid n=40 (ground truth unknown) | crossings=155
+Case 807: unknown  # dense large grid n=30 (ground truth unknown) | crossings=88
+Case 808: unknown  # dense large grid n=30 (ground truth unknown) | crossings=106
+Case 809: unknown  # dense large grid n=50 (ground truth unknown) | crossings=250
+Case 810: unknown  # dense large grid n=40 (ground truth unknown) | crossings=171
+Case 811: unknown  # dense large grid n=35 (ground truth unknown) | crossings=162
+Case 812: unknown  # dense large grid n=20 (ground truth unknown) | crossings=35
+Case 813: unknown  # dense large grid n=40 (ground truth unknown) | crossings=141
+Case 814: unknown  # dense large grid n=45 (ground truth unknown) | crossings=239
+Case 815: unknown  # dense large grid n=25 (ground truth unknown) | crossings=70
+Case 816: unknown  # dense large grid n=35 (ground truth unknown) | crossings=116
+Case 817: unknown  # dense large grid n=35 (ground truth unknown) | crossings=105
+Case 818: unknown  # dense large grid n=25 (ground truth unknown) | crossings=59
+Case 819: unknown  # dense large grid n=55 (ground truth unknown) | crossings=298
+Case 820: unknown  # dense large grid n=35 (ground truth unknown) | crossings=150
+Case 821: unknown  # dense large grid n=50 (ground truth unknown) | crossings=307
+Case 822: unknown  # dense large grid n=45 (ground truth unknown) | crossings=203
+Case 823: unknown  # dense large grid n=20 (ground truth unknown) | crossings=42
+Case 824: unknown  # dense large grid n=50 (ground truth unknown) | crossings=256
+Case 825: unknown  # dense large grid n=30 (ground truth unknown) | crossings=79
+Case 826: unknown  # dense large grid n=20 (ground truth unknown) | crossings=32
+Case 827: unknown  # dense large grid n=30 (ground truth unknown) | crossings=118
+Case 828: unknown  # dense large grid n=35 (ground truth unknown) | crossings=96
+Case 829: unknown  # dense large grid n=25 (ground truth unknown) | crossings=57
+Case 830: unknown  # dense large grid n=20 (ground truth unknown) | crossings=27
+Case 831: unknown  # dense large grid n=45 (ground truth unknown) | crossings=253
+Case 832: unknown  # dense large grid n=40 (ground truth unknown) | crossings=110
+Case 833: unknown  # dense large grid n=58 (ground truth unknown) | crossings=473
+Case 834: unknown  # dense large grid n=30 (ground truth unknown) | crossings=99
+Case 835: unknown  # dense large grid n=20 (ground truth unknown) | crossings=42
+Case 836: unknown  # dense large grid n=25 (ground truth unknown) | crossings=56
+Case 837: unknown  # dense large grid n=50 (ground truth unknown) | crossings=223
+Case 838: unknown  # dense large grid n=25 (ground truth unknown) | crossings=77
+Case 839: unknown  # dense large grid n=30 (ground truth unknown) | crossings=72
+Case 840: unknown  # dense large grid n=50 (ground truth unknown) | crossings=303
+Case 841: unknown  # dense large grid n=30 (ground truth unknown) | crossings=139
+Case 842: unknown  # dense large grid n=25 (ground truth unknown) | crossings=61
+Case 843: unknown  # dense large grid n=20 (ground truth unknown) | crossings=23
+Case 844: unknown  # dense large grid n=50 (ground truth unknown) | crossings=267
+Case 845: unknown  # dense large grid n=55 (ground truth unknown) | crossings=349
+Case 846: unknown  # dense large grid n=20 (ground truth unknown) | crossings=35
+Case 847: unknown  # dense large grid n=25 (ground truth unknown) | crossings=63
+Case 848: unknown  # dense large grid n=30 (ground truth unknown) | crossings=91
+Case 849: unknown  # dense large grid n=20 (ground truth unknown) | crossings=31
+Case 850: unknown  # dense large grid n=30 (ground truth unknown) | crossings=73
+Case 851: unknown  # dense large grid n=30 (ground truth unknown) | crossings=114
+Case 852: unknown  # dense large grid n=50 (ground truth unknown) | crossings=249
+Case 853: unknown  # dense large grid n=50 (ground truth unknown) | crossings=244
+Case 854: unknown  # dense large grid n=58 (ground truth unknown) | crossings=424
+Case 855: unknown  # dense large grid n=40 (ground truth unknown) | crossings=181
+Case 856: unknown  # dense large grid n=58 (ground truth unknown) | crossings=362
+Case 857: unknown  # dense large grid n=55 (ground truth unknown) | crossings=367
+Case 858: unknown  # dense large grid n=55 (ground truth unknown) | crossings=271
+Case 859: unknown  # dense large grid n=55 (ground truth unknown) | crossings=366
+Case 860: unknown  # dense large grid n=58 (ground truth unknown) | crossings=260
+Case 861: unknown  # dense large grid n=55 (ground truth unknown) | crossings=329
+Case 862: unknown  # dense large grid n=58 (ground truth unknown) | crossings=378
+Case 863: unknown  # dense large grid n=25 (ground truth unknown) | crossings=54
+Case 864: unknown  # dense large grid n=50 (ground truth unknown) | crossings=258
+Case 865: unknown  # dense large grid n=55 (ground truth unknown) | crossings=339
+Case 866: unknown  # dense large grid n=45 (ground truth unknown) | crossings=241
+Case 867: unknown  # dense large grid n=55 (ground truth unknown) | crossings=357
+Case 868: unknown  # dense large grid n=35 (ground truth unknown) | crossings=130
+Case 869: unknown  # dense large grid n=55 (ground truth unknown) | crossings=296
+Case 870: unknown  # dense large grid n=40 (ground truth unknown) | crossings=186
+Case 871: unknown  # dense large grid n=20 (ground truth unknown) | crossings=48
+Case 872: unknown  # dense large grid n=55 (ground truth unknown) | crossings=307
+Case 873: unknown  # dense large grid n=50 (ground truth unknown) | crossings=309
+Case 874: unknown  # dense large grid n=40 (ground truth unknown) | crossings=157
+Case 875: unknown  # dense large grid n=20 (ground truth unknown) | crossings=33
+Case 876: unknown  # dense large grid n=50 (ground truth unknown) | crossings=241
+Case 877: unknown  # dense large grid n=20 (ground truth unknown) | crossings=30
+Case 878: unknown  # dense large grid n=35 (ground truth unknown) | crossings=132
+Case 879: unknown  # dense large grid n=58 (ground truth unknown) | crossings=381
+Case 880: unknown  # dense large grid n=20 (ground truth unknown) | crossings=36
+Case 881: unknown  # dense large grid n=25 (ground truth unknown) | crossings=41
+Case 882: unknown  # dense large grid n=58 (ground truth unknown) | crossings=315
+Case 883: unknown  # dense large grid n=55 (ground truth unknown) | crossings=361
+Case 884: unknown  # dense large grid n=40 (ground truth unknown) | crossings=186
+Case 885: unknown  # dense large grid n=40 (ground truth unknown) | crossings=184
+Case 886: unknown  # dense large grid n=58 (ground truth unknown) | crossings=286
+Case 887: unknown  # dense large grid n=30 (ground truth unknown) | crossings=93
+Case 888: unknown  # dense large grid n=20 (ground truth unknown) | crossings=37
+Case 889: unknown  # dense large grid n=25 (ground truth unknown) | crossings=39
+Case 890: unknown  # dense large grid n=40 (ground truth unknown) | crossings=202
+Case 891: unknown  # dense large grid n=35 (ground truth unknown) | crossings=157
+Case 892: unknown  # dense large grid n=35 (ground truth unknown) | crossings=103
+Case 893: unknown  # dense large grid n=55 (ground truth unknown) | crossings=336
+Case 894: unknown  # dense large grid n=55 (ground truth unknown) | crossings=332
+Case 895: unknown  # dense large grid n=30 (ground truth unknown) | crossings=104
+Case 896: unknown  # dense large grid n=58 (ground truth unknown) | crossings=319
+Case 897: unknown  # dense large grid n=35 (ground truth unknown) | crossings=115
+Case 898: unknown  # dense large grid n=20 (ground truth unknown) | crossings=25
+Case 899: unknown  # dense large grid n=58 (ground truth unknown) | crossings=408
+Case 900: unknown  # dense large grid n=30 (ground truth unknown) | crossings=67
+Case 901: unknown  # dense large grid n=35 (ground truth unknown) | crossings=154
+Case 902: unknown  # dense large grid n=58 (ground truth unknown) | crossings=404
+Case 903: unknown  # dense large grid n=40 (ground truth unknown) | crossings=137
+Case 904: unknown  # dense large grid n=30 (ground truth unknown) | crossings=125
+Case 905: unknown  # dense large grid n=35 (ground truth unknown) | crossings=113
+Case 906: unknown  # dense large grid n=45 (ground truth unknown) | crossings=251
+Case 907: unknown  # dense large grid n=35 (ground truth unknown) | crossings=138
+Case 908: unknown  # dense large grid n=58 (ground truth unknown) | crossings=358
+Case 909: unknown  # dense large grid n=58 (ground truth unknown) | crossings=269
+Case 910: unknown  # dense large grid n=30 (ground truth unknown) | crossings=107
+Case 911: unknown  # dense large grid n=35 (ground truth unknown) | crossings=146
+Case 912: unknown  # dense large grid n=25 (ground truth unknown) | crossings=44
+Case 913: unknown  # dense large grid n=25 (ground truth unknown) | crossings=64
+Case 914: unknown  # dense large grid n=20 (ground truth unknown) | crossings=50
+Case 915: unknown  # dense large grid n=30 (ground truth unknown) | crossings=101
+Case 916: unknown  # dense large grid n=50 (ground truth unknown) | crossings=298
+Case 917: unknown  # dense large grid n=45 (ground truth unknown) | crossings=207
+Case 918: unknown  # dense large grid n=25 (ground truth unknown) | crossings=75
+Case 919: unknown  # dense large grid n=45 (ground truth unknown) | crossings=168
+Case 920: unknown  # dense large grid n=25 (ground truth unknown) | crossings=71
+Case 921: unknown  # dense large grid n=25 (ground truth unknown) | crossings=60
+Case 922: unknown  # dense large grid n=55 (ground truth unknown) | crossings=293
+Case 923: unknown  # dense large grid n=40 (ground truth unknown) | crossings=204
+Case 924: unknown  # dense large grid n=35 (ground truth unknown) | crossings=148
+Case 925: unknown  # dense large grid n=45 (ground truth unknown) | crossings=185
+Case 926: unknown  # dense large grid n=30 (ground truth unknown) | crossings=57
+Case 927: unknown  # dense large grid n=50 (ground truth unknown) | crossings=296
+Case 928: unknown  # dense large grid n=55 (ground truth unknown) | crossings=457
+Case 929: unknown  # dense large grid n=40 (ground truth unknown) | crossings=141
+Case 930: unknown  # dense large grid n=35 (ground truth unknown) | crossings=157
+Case 931: unknown  # dense large grid n=58 (ground truth unknown) | crossings=336
+Case 932: unknown  # dense large grid n=45 (ground truth unknown) | crossings=293
+Case 933: unknown  # dense large grid n=30 (ground truth unknown) | crossings=89
+Case 934: unknown  # dense large grid n=45 (ground truth unknown) | crossings=185
+Case 935: unknown  # dense large grid n=30 (ground truth unknown) | crossings=71
+Case 936: unknown  # dense large grid n=58 (ground truth unknown) | crossings=431
+Case 937: unknown  # dense large grid n=58 (ground truth unknown) | crossings=406
+Case 938: unknown  # dense large grid n=58 (ground truth unknown) | crossings=395
+Case 939: unknown  # dense large grid n=40 (ground truth unknown) | crossings=140
+Case 940: unknown  # dense large grid n=35 (ground truth unknown) | crossings=112
+Case 941: unknown  # dense large grid n=40 (ground truth unknown) | crossings=228
+Case 942: unknown  # dense large grid n=30 (ground truth unknown) | crossings=85
+Case 943: unknown  # dense large grid n=40 (ground truth unknown) | crossings=140
+Case 944: unknown  # dense large grid n=50 (ground truth unknown) | crossings=228
+Case 945: unknown  # dense large grid n=40 (ground truth unknown) | crossings=121
+Case 946: unknown  # dense large grid n=25 (ground truth unknown) | crossings=73
+Case 947: unknown  # dense large grid n=30 (ground truth unknown) | crossings=86
+Case 948: unknown  # dense large grid n=50 (ground truth unknown) | crossings=161
+Case 949: unknown  # dense large grid n=55 (ground truth unknown) | crossings=293
+Case 950: unknown  # dense large grid n=45 (ground truth unknown) | crossings=244
+Case 951: unknown  # dense large grid n=45 (ground truth unknown) | crossings=159
+Case 952: unknown  # dense large grid n=30 (ground truth unknown) | crossings=133
+Case 953: unknown  # dense large grid n=45 (ground truth unknown) | crossings=196
+Case 954: unknown  # dense large grid n=35 (ground truth unknown) | crossings=112
+Case 955: unknown  # dense large grid n=55 (ground truth unknown) | crossings=346
+Case 956: unknown  # dense large grid n=35 (ground truth unknown) | crossings=139
+Case 957: unknown  # dense large grid n=58 (ground truth unknown) | crossings=327
+Case 958: unknown  # dense large grid n=58 (ground truth unknown) | crossings=329
+Case 959: unknown  # dense large grid n=58 (ground truth unknown) | crossings=364
+Case 960: unknown  # dense large grid n=30 (ground truth unknown) | crossings=118
+Case 961: unknown  # dense large grid n=45 (ground truth unknown) | crossings=199
+Case 962: unknown  # dense large grid n=50 (ground truth unknown) | crossings=282
+Case 963: unknown  # dense large grid n=25 (ground truth unknown) | crossings=66
+Case 964: unknown  # dense large grid n=45 (ground truth unknown) | crossings=179
+Case 965: unknown  # dense large grid n=55 (ground truth unknown) | crossings=374
+Case 966: unknown  # dense large grid n=45 (ground truth unknown) | crossings=231
+Case 967: unknown  # dense large grid n=45 (ground truth unknown) | crossings=225
+Case 968: unknown  # dense large grid n=45 (ground truth unknown) | crossings=283
+Case 969: unknown  # dense large grid n=35 (ground truth unknown) | crossings=82
+Case 970: unknown  # dense large grid n=58 (ground truth unknown) | crossings=254
+Case 971: unknown  # dense large grid n=30 (ground truth unknown) | crossings=150
+Case 972: unknown  # dense large grid n=55 (ground truth unknown) | crossings=229
+Case 973: unknown  # dense large grid n=20 (ground truth unknown) | crossings=33
+Case 974: unknown  # dense large grid n=40 (ground truth unknown) | crossings=148
+Case 975: unknown  # dense large grid n=20 (ground truth unknown) | crossings=43
+Case 976: unknown  # dense large grid n=30 (ground truth unknown) | crossings=90
+Case 977: unknown  # dense large grid n=58 (ground truth unknown) | crossings=392
+Case 978: unknown  # dense large grid n=25 (ground truth unknown) | crossings=75
+Case 979: unknown  # dense large grid n=35 (ground truth unknown) | crossings=126
+Case 980: unknown  # dense large grid n=30 (ground truth unknown) | crossings=71
+Case 981: unknown  # dense large grid n=20 (ground truth unknown) | crossings=41
+Case 982: unknown  # dense large grid n=35 (ground truth unknown) | crossings=116
+Case 983: unknown  # dense large grid n=58 (ground truth unknown) | crossings=292
+Case 984: unknown  # dense large grid n=58 (ground truth unknown) | crossings=426
+Case 985: unknown  # dense large grid n=25 (ground truth unknown) | crossings=53
+Case 986: unknown  # dense large grid n=40 (ground truth unknown) | crossings=170
+Case 987: unknown  # dense large grid n=45 (ground truth unknown) | crossings=220
+Case 988: unknown  # dense large grid n=45 (ground truth unknown) | crossings=183
+Case 989: unknown  # dense large grid n=55 (ground truth unknown) | crossings=296
+Case 990: unknown  # dense large grid n=20 (ground truth unknown) | crossings=33
+Case 991: knotted  # torus knot T(2,3) mirror (over=I) | crossings=3 | Delta=1 + -1t + t^2
+Case 992: knotted  # torus knot T(2,5) mirror (over=I) | crossings=5 | Delta=1 + -1t + t^2 + -1t^3 + t^4
+Case 993: knotted  # torus knot T(2,7) mirror (over=I) | crossings=7 | Delta=1 + -1t + t^2 + -1t^3 + t^4 + -1t^5 + t^6
+Case 994: knotted  # torus knot T(2,9) mirror (over=I) | crossings=9 | Delta=1 + -1t + t^2 + -1t^3 + t^4 + -1t^5 + t^6 + -1t^7 + t^8
+Case 995: knotted  # torus knot T(2,11) mirror (over=I) | crossings=11 | Delta=1 + -1t + t^2 + -1t^3 + t^4 + -1t^5 + t^6 + -1t^7 + t^8 + -1t^9 + t^10
+Case 996: knotted  # torus knot T(2,13) mirror (over=I) | crossings=13 | Delta=1 + -1t + t^2 + -1t^3 + t^4 + -1t^5 + t^6 + -1t^7 + t^8 + -1t^9 + t^10 + -1t^11 + t^12
+Case 997: knotted  # torus knot T(2,15) mirror (over=I) | crossings=15 | Delta=1 + -1t + t^2 + -1t^3 + t^4 + -1t^5 + t^6 + -1t^7 + t^8 + -1t^9 + t^10 + -1t^11 + t^12 + -1t^13 + t^14
+Case 998: knotted  # torus knot T(2,17) mirror (over=I) | crossings=17 | Delta=1 + -1t + t^2 + -1t^3 + t^4 + -1t^5 + t^6 + -1t^7 + t^8 + -1t^9 + t^10 + -1t^11 + t^12 + -1t^13 + t^14 + -1t^15 + t^16
+Case 999: knotted  # torus knot T(2,19) mirror (over=I) | crossings=19 | Delta=1 + -1t + t^2 + -1t^3 + t^4 + -1t^5 + t^6 + -1t^7 + t^8 + -1t^9 + t^10 + -1t^11 + t^12 + -1t^13 + t^14 + -1t^15 + t^16 + -1t^17 + t^18
+Case 1000: knotted  # torus knot T(2,21) mirror (over=I) | crossings=21 | Delta=1 + -1t + t^2 + -1t^3 + t^4 + -1t^5 + t^6 + -1t^7 + t^8 + -1t^9 + t^10 + -1t^11 + t^12 + -1t^13 + t^14 + -1t^15 + t^16 + -1t^17 + t^18 + -1t^19 + t^20

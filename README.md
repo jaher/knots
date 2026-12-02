@@ -1,11 +1,18 @@
-# UVA 11767 — World of Knots
+# Knots — learning knot theory by deciding knots
 
-[UVa Online Judge problem 11767](https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=2867):
-given a picture of a string curled on a table, decide whether it will curl up
-into a knot when its ends are pulled out — i.e. whether the knot obtained by
-closing the two ends outside the diagram is the unknot.
+This repo is about learning knot theory, hands-on: given a picture of a
+string curled on a table, decide whether it knots up when its ends are
+pulled out — i.e. whether the knot obtained by closing the two ends outside
+the diagram is the unknot. The motivating puzzle is
+[UVa Online Judge problem 11767](https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=2867),
+but that problem is a small piece of the repo, not the point: the point is
+the mathematics — the Alexander polynomial, the Jones polynomial, quandle
+colorings, and Dynnikov's monotonic grid reductions — each implemented from
+scratch as an independent single-file solution, and a 1000-case test suite
+spanning classic knots to dense large grids to compare them against each
+other.
 
-See [PROBLEM.md](PROBLEM.md) for the full statement.
+See [PROBLEM.md](PROBLEM.md) for the full UVa problem statement.
 
 ## Solutions
 
@@ -69,36 +76,48 @@ g++ -O2 -std=c++17 -o uva11767-dynnikov uva11767-dynnikov.cc
 ./uva11767-dynnikov < tests/uva11767-mirror.in    # expect tests/uva11767-mirror.out
 ```
 
-### 200-case suite
+### 1000-case suite
 
-`tests/uva11767-200.in` is a single 200-case file spanning classic knots to
-complex large knots: the 6 existing tests, torus knots T(2,q), twist knots,
-pretzel knots (including the Alexander-trivial P(−3,5,7) and P(−5,7,17)),
-connected sums, scrambled unknots and scrambled known knots (proven by grid
-moves), random grids, and dense large grids up to 117×115 with 369 crossings.
-`tests/uva11767-200.expected` records the expected label per case (98 knotted,
-34 straightened, 68 unknown — the unknowns have no construction proof and rely
-on three-way agreement). `tests/uva11767-200.summary.txt` records the run.
-The suite is generated deterministically by `tests/generator/gen200.py`
-(Python, stdlib only); re-running it reproduces the `.in` file exactly.
+`tests/uva11767-1000.in` is a single 1000-case file spanning classic knots to
+complex large knots: the 6 existing tests, torus knots T(2,q) and their
+mirrors, twist knots, 104 pretzel knots (including the Alexander-trivial
+P(−3,5,7) and P(−5,7,17)), 150 connected sums (2- to 4-fold, from 10 base
+knots), scrambled unknots and scrambled known knots (proven by grid moves),
+250 random grids, and 200 dense large grids up to 119×115 with 473 crossings.
+`tests/uva11767-1000.expected` records the expected label per case (420 knotted,
+154 straightened, 426 unknown — the unknowns have no construction proof and rely
+on three-way agreement). `tests/uva11767-1000.summary.txt` records the run.
+The suite is generated deterministically by `tests/generator/gen1000.py`
+(Python, stdlib only); re-running it reproduces the `.in` file exactly
+(sha256-verified). It supersedes the 200-case suite, whose files were removed
+(they remain in git history). One fix over the 200-case generator: its 20
+"scrambled known knot" cases were only 3 distinct diagrams — the literal base
+grids admit no legal commutation moves — so the 1000-case generator scrambles
+random-grid bases instead and enforces distinct diagrams.
+A CUDA solution is in progress (a GPU implementation of Dynnikov's method);
+its output will be added as `tests/uva11767-1000-cuda.out` when it lands.
 
 ```sh
 for p in alexander hybrid dynnikov; do
   g++ -O2 -std=c++17 -o uva11767-$p uva11767-$p.cc
-  ./uva11767-$p < tests/uva11767-200.in > tests/uva11767-200-$p.out
+  ./uva11767-$p < tests/uva11767-1000.in > tests/uva11767-1000-$p.out
 done
-diff tests/uva11767-200-alexander.out tests/uva11767-200-hybrid.out
-diff tests/uva11767-200-alexander.out tests/uva11767-200-dynnikov.out
+diff tests/uva11767-1000-alexander.out tests/uva11767-1000-hybrid.out
+diff tests/uva11767-1000-alexander.out tests/uva11767-1000-dynnikov.out
 ```
 
-Result (see the summary file for detail): the three programs agree on 198/200.
-The two disagreements are cases 31–32, the Alexander-trivial pretzels — the
+(For per-case timing with the 10 s limit enforced, use
+`tests/generator/run1000.py <bindir>`, which runs each case separately.)
+
+Result (see the summary file for detail): the three programs agree on 998/1000.
+The two disagreements are cases 37–38, the Alexander-trivial pretzels — the
 Alexander solver answers `straightened` there (its determinant test cannot see
 a Δ = 1 knot; the known Conway blind spot), while the hybrid and Dynnikov
-solvers both answer `knotted`. Against the 132 known labels: Alexander 130/132,
-hybrid 132/132, Dynnikov 132/132. No case exceeds the 10 s limit (slowest
-single case 2.71 s). Note the problem statement says "at most 80 cases", but
-all three programs loop with no case cap, so the 200-case file runs as-is.
+solvers both answer `knotted`. Against the 574 known labels: Alexander 572/574,
+hybrid 574/574, Dynnikov 574/574. The 426 unknown-label cases are unanimous
+across all three. No case exceeds the 10 s limit (slowest single case 7.38 s,
+a dense n=58 grid with 473 crossings, for the Alexander solver). Note the problem statement says "at most 80 cases", but
+all three programs loop with no case cap, so the 1000-case file runs as-is.
 
 ## Complexity
 

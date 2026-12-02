@@ -1,0 +1,54 @@
+UVa 11767 — 1000-case test suite run summary
+=============================================
+Input:    tests/uva11767-1000.in (1000 cases, max 119x115, max 473 crossings)
+Expected: tests/uva11767-1000.expected (420 knotted, 154 straightened, 426 unknown)
+Generator: tests/generator/gen1000.py (deterministic, reproduces the .in exactly, sha256-verified)
+Binaries: g++ -std=c++17 -O2 -Wall -Wextra (clean compile, no warnings)
+CUDA:     pending — the CUDA solution is being rewritten as pure Dynnikov;
+          no uva11767-cuda.cu in the repo yet, so no CUDA output in this run.
+
+Per-case runtimes (1000 cases, 10 s per-case timeout, each case run separately):
+  alexander: 210.7 s total (slowest single case 7.38 s, case 833, dense n=58 grid, 473 crossings)
+  hybrid:     2.9 s total (slowest single case 0.03 s)
+  dynnikov:   6.2 s total (slowest single case 0.03 s)
+No case exceeded the 10 s per-case limit. No timeouts, no crashes.
+(Outputs were also verified byte-for-byte against fresh whole-file runs
+from a fresh recompile.)
+
+Three-way agreement: 998/1000
+  Disagreements (2): cases 37 and 38 only.
+    Case 37: pretzel P(-3,5,7), Alexander-trivial (Delta=1), knotted by
+      construction. alexander=straightened, hybrid=knotted, dynnikov=knotted.
+    Case 38: pretzel P(-5,7,17), Alexander-trivial (Delta=1), knotted by
+      construction. alexander=straightened, hybrid=knotted, dynnikov=knotted.
+  The Alexander solver's determinant test cannot distinguish a Delta=1 knot
+  from the unknot (the known Conway blind spot, documented in its header);
+  the hybrid and Dynnikov solvers both get these right. These are the only
+  two Delta=1 pretzels in the suite; no new Delta=1 pretzel was found in
+  the 94 sampled triples.
+
+Correct vs known expected labels (574 known, 426 unknown):
+  alexander: 572/574 (misses only the two Alexander-trivial knots)
+  hybrid:    574/574
+  dynnikov:  574/574
+
+Unknown ground-truth cases (426): all three programs agree on all 426
+  (236 straightened, 190 knotted by unanimous verdict).
+
+Composition: 6 existing tests; 10 torus T(2,q) + 10 mirrors; 20 twist knots;
+104 pretzels (incl. the two Alexander-trivial ones); 150 composites
+(connected sums, 2- to 4-fold, from 10 base knots); 150 scrambled unknots
+(proven by grid moves); 100 scrambled known knots (proven by grid moves,
+from random-grid bases with Delta != 1); 250 random grids; 200 dense large
+grids (n up to 58).
+Supersedes the 200-case suite (tests/uva11767-200.*, removed; still in git
+history). Fix vs the 200 suite: its 20 "scrambled known knot" cases were
+only 3 distinct diagrams — the literal base grids (trefoil, figure-8, 5_2)
+admit no legal commutation moves, so scrambling them changed nothing. The
+1000-case generator uses random-grid bases instead, and enforces that every
+case diagram is distinct.
+Omitted (noted, not faked): the Conway knot and Whitehead doubles — no
+valid construction was available in the generator; random braid closures
+were skipped (grid diagrams cover the random/complex cases).
+Note: the problem statement says "at most 80 cases", but all three programs
+loop with no case cap, so the 1000-case file runs as-is.
