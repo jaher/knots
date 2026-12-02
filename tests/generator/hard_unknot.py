@@ -9,8 +9,13 @@ until neither is possible. The result is a diagram at a Phi local minimum
 with no length-1 edge: single-move greedy cannot proceed at all, and only
 a random exchange walk (which accepts Phi-increasing moves) can find the
 way down. That is exactly the case the CPU Dynnikov solver's budgeted
-stage-3 walk struggles with -- and where the CUDA swarm's 64 parallel
-walkers should win big.
+stage-3 walk struggles with -- a diagram where greedy descent stalls and
+only a random exchange walk (which accepts Phi-increasing moves) can find
+the way down. (This experiment was originally motivated by a CUDA Dynnikov
+implementation, since a parallel swarm was the natural tool for such a
+walk; that implementation was removed from the repo after the giant
+benchmark showed no gigantic speedup -- see
+tests/uva11767-giant.summary.txt.)
 
 Destabilization (row): row i has X at column x and O at column o with
 cdist(x, o) == 1. Delete row i and merge columns x and o into one column

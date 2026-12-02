@@ -52,10 +52,9 @@ pull agrees with the test-suite verdict on every one).
 
 ## Solutions
 
-Four independent solutions, each self-contained in exactly one file. All four
+Three independent solutions, each self-contained in exactly one file. All three
 read from stdin and write `Case X: straightened` or `Case X: knotted` per case.
-The first three are single-file C++17, standard library only; the fourth is a
-single-file CUDA implementation of Dynnikov's method.
+All three are single-file C++17, standard library only.
 
 - [`uva11767-alexander.cc`](uva11767-alexander.cc) — Alexander polynomial via
   Fox calculus on the Wirtinger presentation: trace the string, split it into
@@ -93,21 +92,6 @@ single-file CUDA implementation of Dynnikov's method.
   1995). Caveat: the exchange-graph search is exhaustive for N <= 9, but for
   larger N the exchange walk is budget-limited, so a "knotted" verdict on
   budget expiry is a practical default rather than a proof.
-- [`uva11767-cuda.cu`](uva11767-cuda.cu) — Pure Dynnikov monotonic grid
-  simplification on the GPU (GB10, sm_121): the same algorithm as
-  `uva11767-dynnikov.cc` — exchange moves + destabilization, no algebraic
-  invariants anywhere — with the exchange-graph search parallelized across
-  CUDA blocks (a tiered multi-walker swarm per grid, plus a cooperative
-  kernel for N > 254). Requires an NVIDIA GPU and nvcc; it cannot run on the
-  CPU-only UVa judge. Header carries the full method description and
-  references (Dynnikov 2006, Cromwell 1995). Caveat: same as CPU Dynnikov —
-  for large N the exchange walk is budget-limited, so a "knotted" verdict on
-  budget expiry is a practical default rather than a proof. Honest benchmark
-  (GB10, median of 3 runs): the GPU kernels are 18.4× faster than CPU
-  Dynnikov on the 1000-case suite (77 ms vs 1,420 ms), but a ~0.3–0.4 s CUDA
-  driver-init cost dominates small runs, so the end-to-end speedup is 2.7×
-  on the 1000-case file (0.52 s vs 1.42 s) and the CUDA binary is slower than
-  CPU Dynnikov on small inputs.
 
 ## Build and test
 
@@ -127,11 +111,6 @@ g++ -O2 -std=c++17 -o uva11767-dynnikov uva11767-dynnikov.cc
 ./uva11767-dynnikov < tests/uva11767-extra.in     # expect tests/uva11767-extra.out
 ./uva11767-dynnikov < tests/uva11767-mirror.in    # expect tests/uva11767-mirror.out
 
-# CUDA (needs an NVIDIA GPU + nvcc; GB10 / sm_121 shown)
-/usr/local/cuda/bin/nvcc -O3 -std=c++17 -arch=sm_121 -o uva11767-cuda uva11767-cuda.cu
-./uva11767-cuda < tests/uva11767-sample.in        # expect tests/uva11767-sample.out
-```
-
 ### 1000-case suite
 
 `tests/uva11767-1000.in` is a single 1000-case file spanning classic knots to
@@ -150,37 +129,40 @@ The suite is generated deterministically by `tests/generator/gen1000.py`
 "scrambled known knot" cases were only 3 distinct diagrams — the literal base
 grids admit no legal commutation moves — so the 1000-case generator scrambles
 random-grid bases instead and enforces distinct diagrams.
-The CUDA solution's output is `tests/uva11767-1000-cuda.out` — it matches the
-hybrid and Dynnikov outputs on all 1000 cases (and agrees with the Alexander
-output except on cases 37–38, where it answers `knotted`, correctly).
 
 ```sh
 for p in alexander hybrid dynnikov; do
   g++ -O2 -std=c++17 -o uva11767-$p uva11767-$p.cc
   ./uva11767-$p < tests/uva11767-1000.in > tests/uva11767-1000-$p.out
 done
-# CUDA (GPU required):
-/usr/local/cuda/bin/nvcc -O3 -std=c++17 -arch=sm_121 -o uva11767-cuda uva11767-cuda.cu
-./uva11767-cuda < tests/uva11767-1000.in > tests/uva11767-1000-cuda.out
 diff tests/uva11767-1000-alexander.out tests/uva11767-1000-hybrid.out
 diff tests/uva11767-1000-alexander.out tests/uva11767-1000-dynnikov.out
-diff tests/uva11767-1000-hybrid.out tests/uva11767-1000-cuda.out
 ```
 
 (For per-case timing with the 10 s limit enforced, use
 `tests/generator/run1000.py <bindir>`, which runs each case separately.)
 
-Result (see the summary file for detail): the four programs agree on 998/1000.
+Result (see the summary file for detail): the three programs agree on 998/1000.
 The two disagreements are cases 37–38, the Alexander-trivial pretzels — the
 Alexander solver answers `straightened` there (its determinant test cannot see
-a Δ = 1 knot; the known Conway blind spot), while the hybrid, Dynnikov, and
-CUDA solvers all answer `knotted`. Against the 574 known labels: Alexander 572/574,
-hybrid 574/574, Dynnikov 574/574, CUDA 574/574. The 426 unknown-label cases are unanimous
-across all four. No case exceeds the 10 s limit (slowest single case 7.38 s,
+a Δ = 1 knot; the known Conway blind spot), while the hybrid and Dynnikov
+solvers both answer `knotted`. Against the 574 known labels: Alexander 572/574,
+hybrid 574/574, Dynnikov 574/574. The 426 unknown-label cases are unanimous
+across all three. No case exceeds the 10 s limit (slowest single case 7.38 s,
 a dense n=58 grid with 473 crossings, for the Alexander solver). Note the problem statement says "at most 80 cases", but
 all three programs loop with no case cap, so the 1000-case file runs as-is.
 
 ### Giant benchmark: CPU Dynnikov vs CUDA Dynnikov at thousands of crossings
+
+This section is the historical record of a benchmark whose GPU side no
+longer exists in the repo. It compared CPU Dynnikov against a CUDA Dynnikov
+implementation (`uva11767-cuda.cu`) at thousands of crossings, found no
+gigantic speedup, and the CUDA solution was removed from the repo as a
+consequence — the `.cu` file and its outputs
+(`tests/uva11767-1000-cuda.out`, `tests/uva11767-classic-cuda.out`,
+`tests/uva11767-giant-knotted-cuda.out`,
+`tests/uva11767-giant-unknot-cuda.out`) are deleted. The numbers below and
+`tests/uva11767-giant.summary.txt` are kept as the record of the comparison.
 
 Two 8-case files, grid size n = 58, 80, 100, 120, 150, 200, 250, 300
 (ASCII size (2n+1)x(2n-1), so the n=300 cases are 601x599 and exceed the
@@ -258,14 +240,14 @@ non-minimal, so a diagram can have more crossings than the knot's minimum
 what is verified, not minimality. `tests/generator/gen_classic.py` is
 deterministic and reproduces the `.in` exactly (sha256-verified).
 
-Result (see the summary file for detail): the four programs agree on 26/28.
+Result (see the summary file for detail): the three programs agree on 26/28.
 The two disagreements are cases 27–28, Conway and KT — the Alexander solver
 answers `straightened` there, its documented blind spot, since both are
-Δ = 1; hybrid, Dynnikov, and CUDA all answer `knotted` (28/28 each), and the
-CUDA verdicts are byte-identical to Dynnikov's. No timeouts, no crashes; the
-CUDA run is slower end-to-end than CPU Dynnikov on these tiny cases
-(~0.6 s of CUDA init per case), the same init-cost effect as on the
-200-case file.
+Δ = 1; hybrid and Dynnikov both answer `knotted` (28/28 each).
+No timeouts, no crashes. A CUDA Dynnikov implementation was also run on this
+file when it existed (28/28, byte-identical to Dynnikov's, but slower
+end-to-end, ~0.6 s of CUDA init per case); it was removed after the giant
+benchmark — see the Giant benchmark section above.
 
 The Whitehead doubles of the trefoil and the figure-eight are *not* in this
 file: no valid construction was found. The doubled-braid + clasp route was

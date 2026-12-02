@@ -136,3 +136,9 @@ giant sizes, because the CPU solver gives up (knotted) or cascades down
 only makes it faster. If a gigantic speedup is wanted, the input has to make
 the CPU actually search -- a hard unknot that stalls greedy descent AND the
 random walk -- and no such construction is known in this repo yet.
+
+Note: the CUDA Dynnikov solution (uva11767-cuda.cu) was removed from the
+repo as a consequence of this benchmark, and its output files
+(tests/uva11767-1000-cuda.out, tests/uva11767-classic-cuda.out,
+tests/uva11767-giant-knotted-cuda.out, tests/uva11767-giant-unknot-cuda.out)
+were deleted. This summary is kept as the record of the comparison.

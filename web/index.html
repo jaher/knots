@@ -66,7 +66,7 @@
   draws tight and jams: the ends stop, because there is not enough free string left to undo it.</p>
   <p>The diagrams are the test cases of
   <a href="https://onlinejudge.org/index.php?option=com_onlinejudge&amp;Itemid=8&amp;page=show_problem&amp;problem=2867">UVa 11767 “World of Knots”</a>,
-  and the invariants in the panel are the ones the repo’s four solvers actually compute —
+  and the invariants in the panel are the ones the repo’s three solvers actually compute —
   precomputed from the solvers themselves, so the numbers on this page are exactly the numbers the programs produce.</p>
 </header>
 <main>
@@ -116,11 +116,10 @@
 <footer>
   <p>Built for the <a href="https://github.com/jaher/knots">jaher/knots</a> repository, which
   collects single-file solvers for UVa 11767 and the test suites that check them — the problem
-  is one small piece of the repo; the point is learning how knots are recognised. The four
+  is one small piece of the repo; the point is learning how knots are recognised. The three
   solvers are the <b>Alexander polynomial</b> (Wirtinger presentation + Fox derivatives),
   a <b>5-layer hybrid</b> (Reidemeister simplification, Alexander filter, local search, Jones
-  polynomial, quandle colourings), a pure <b>Dynnikov</b> grid-reduction solver, and a
-  <b>CUDA</b> Dynnikov solver. The pull animation is a verlet rope with self-collision, written
+  polynomial, quandle colourings), and a pure <b>Dynnikov</b> grid-reduction solver. The pull animation is a verlet rope with self-collision, written
   for this page (<code>web/rope.js</code>); the diagram tracer (<code>web/grid.js</code>) is a
   port of the test-suite tracer in <code>tests/generator/core.py</code>.</p>
   <p class="note">Caveats: the rope is a simulation, not a proof — a knot that jams in the

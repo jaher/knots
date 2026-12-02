@@ -48,9 +48,6 @@ def main():
     cases = parse_cases(IN)
     print(f'{len(cases)} cases', file=sys.stderr)
     progs = ['alexander', 'hybrid', 'dynnikov']
-    # also include cuda if its binary was built alongside (not required)
-    if os.path.exists(os.path.join(bindir, 'uva11767-cuda')):
-        progs.append('cuda')
     expected = expected_labels()
     all_out = {}
     for prog in progs:

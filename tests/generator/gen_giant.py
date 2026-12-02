@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Generate the giant-benchmark cases (tests/uva11767-giant-knotted.in and
-tests/uva11767-giant-unknot.in): a size sweep of very large diagrams where
-the CUDA Dynnikov solver's speedup over CPU Dynnikov is large.
+tests/uva11767-giant-unknot.in): a size sweep of very large diagrams built
+to test whether a GPU (CUDA) Dynnikov solver would show a gigantic speedup
+over CPU Dynnikov. It did not -- see tests/uva11767-giant.summary.txt --
+and the CUDA solution was removed from the repo as a consequence; the
+inputs and the summary are kept as the record of that benchmark.
 
 Knotted sweep: random dense grids (grids.random_grid). A random grid of
 size n has ~n^2/9 crossings and is knotted with probability -> 1 as n

@@ -101,3 +101,9 @@ Agreement: 26/28 across all four solvers.
   the CUDA verdicts are byte-identical to Dynnikov's.
 Correct vs known expected labels (28 known, all knotted):
   alexander 26/28, hybrid 28/28, dynnikov 28/28, cuda 28/28.
+
+Note: the CUDA Dynnikov solution (uva11767-cuda.cu) was removed from the
+repo after the giant benchmark showed no gigantic speedup, and its output
+file (tests/uva11767-classic-cuda.out) was deleted. This summary is kept
+as the record of the run as it happened. See
+tests/uva11767-giant.summary.txt.
