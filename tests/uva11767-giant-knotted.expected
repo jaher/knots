@@ -1,0 +1,8 @@
+Case 1: knotted  # giant knotted: random dense grid n=58 | crossings=345
+Case 2: knotted  # giant knotted: random dense grid n=80 | crossings=674
+Case 3: knotted  # giant knotted: random dense grid n=100 | crossings=1179
+Case 4: knotted  # giant knotted: random dense grid n=120 | crossings=1902
+Case 5: knotted  # giant knotted: random dense grid n=150 | crossings=2384
+Case 6: knotted  # giant knotted: random dense grid n=200 | crossings=4519
+Case 7: knotted  # giant knotted: random dense grid n=250 | crossings=7518
+Case 8: knotted  # giant knotted: random dense grid n=300 | crossings=9901

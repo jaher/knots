@@ -180,6 +180,45 @@ across all four. No case exceeds the 10 s limit (slowest single case 7.38 s,
 a dense n=58 grid with 473 crossings, for the Alexander solver). Note the problem statement says "at most 80 cases", but
 all three programs loop with no case cap, so the 1000-case file runs as-is.
 
+### Giant benchmark: CPU Dynnikov vs CUDA Dynnikov at thousands of crossings
+
+Two 8-case files, grid size n = 58, 80, 100, 120, 150, 200, 250, 300
+(ASCII size (2n+1)x(2n-1), so the n=300 cases are 601x599 and exceed the
+UVa 120x120 limit — benchmark-only): `tests/uva11767-giant-knotted.in`
+(random dense grids, up to 9,901 crossings) and
+`tests/uva11767-giant-unknot.in` (Phi-biased commutation scrambles of the
+trivial grid, up to 6,168 crossings — proven unknots by construction, since
+commutations preserve knot type). Generated deterministically by
+`tests/generator/gen_giant.py` (fixed seed); the full sweep table and the
+honest conclusion are in `tests/uva11767-giant.summary.txt`.
+
+The result is the opposite of what was expected, and it is worth stating
+plainly: **there is no gigantic speedup here.** CPU Dynnikov is flat at
+~3–17 ms at every size, knotted or unknot, because it is budget-limited by
+design — for a knotted case it runs one plateau round and then defaults to
+"knotted", and for an unknot it follows the greedy cascade down to N=2 in
+milliseconds. The CUDA kernel is 0.7–19 ms per case — comparable, often
+slower (kernel speedups 0.36x–8.6x, mostly below 1x, no systematic growth
+with n); the best in the sweep is 7.6x on the n=300 knotted case (9,901
+crossings; re-checked with 7 reps: CPU 14.8 ms, GPU 2.29 ms, 6.5x). And
+end-to-end a single-case CUDA invocation is 20–150x *slower* than the CPU,
+because the ~0.3–0.45 s driver-init cost dominates both. CPU and CUDA agree
+on all 16 verdicts, and the hybrid solver (as an independent oracle) agrees
+on all 16 too. Note the asymmetry in what the verdicts mean: the CPU's
+giant-case "straightened" verdicts are completed reductions (genuine proofs),
+while its giant-case "knotted" verdicts are budget-expiry defaults — the
+independent evidence those cases really are knotted is the hybrid solver
+(Jones/Alexander layers, 3.4 s on the n=300 case) plus the random-grid
+construction. A hard unknot was also attempted — a Phi-biased scramble
+greedily simplified to a Phi local minimum with no length-1 edge (N=54, 162
+crossings) — but the C++ solver's multi-step slides reduce it in 2–4 ms, so
+no construction found so far makes CPU Dynnikov slow. If a gigantic speedup
+is wanted, the input has to make the CPU actually search, and no such
+construction is known in this repo yet. (For contrast, on the 1000-case
+suite the GPU kernels *are* 18.4x faster than CPU Dynnikov in aggregate —
+77 ms vs 1,420 ms — because there the CPU's total is dominated by many
+mid-size cases where its walk runs longer.)
+
 ### Classic knots
 
 The classic knots are the heart of this repo's knot-theory content — the

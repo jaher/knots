@@ -1,0 +1,113 @@
+Giant benchmark: CPU Dynnikov vs CUDA Dynnikov at thousands of crossings
+========================================================================
+
+Two files, 8 cases each (grid size n = 58, 80, 100, 120, 150, 200, 250, 300;
+ASCII size (2n+1)x(2n-1)):
+
+- tests/uva11767-giant-knotted.in  -- random dense grids (grids.random_grid),
+  single component, verified by trace. No construction proof of knottedness:
+  a random dense grid is knotted with overwhelming probability, and the
+  hybrid solver independently answers knotted on all 8 (see below).
+- tests/uva11767-giant-unknot.in   -- Phi-biased commutation scrambles of the
+  trivial grid (STEPS_PER_N = 200 commutations per n; biased toward
+  Phi-increasing moves so the diagram is genuinely tangled). Commutations
+  preserve knot type, so these are PROVEN unknots by construction.
+
+Both files exceed the UVa 120x120 limit (the n=300 cases are 601x599) --
+benchmark-only, not valid UVa inputs. Neither solver has an input size cap.
+
+Generator: tests/generator/gen_giant.py (Python, stdlib only), fixed seed
+20261203; re-running it reproduces both .in files. Expected labels are
+recorded in the .expected files together with the construction and the
+crossing count of each case.
+
+Crossings (from the generator's trace):
+  n      58    80   100   120   150   200   250   300
+  knotted 345   674  1179  1902  2384  4519  7518  9901
+  unknot  363   570   931  1078  1858  3146  3752  6168
+
+Result (DGX 1 GB10, median of 3 runs per case, single-case invocations;
+CPU wall = process wall of ./dynnikov; CUDA wall = process wall of
+./cuda-dynnikov; CUDA gpu = gpu_total from UVA_CUDA_STATS=1; kernel
+speedup = CPU wall / CUDA gpu; the hybrid solver ran as an independent
+oracle and agrees on every case):
+
+KNOTTED:
+  n      crossings  CPU wall  CUDA wall  CUDA gpu  kernel speedup  hybrid wall
+  58         345     6.3 ms    462 ms     9.07 ms      0.69x           4.0 ms
+  80         674     6.8 ms    467 ms    14.07 ms      0.48x          13.2 ms
+  100       1179     5.8 ms    495 ms     9.18 ms      0.63x          35.5 ms
+  120       1902     7.0 ms    540 ms    11.34 ms      0.62x          73.6 ms
+  150       2384     6.0 ms    557 ms    11.00 ms      0.55x         122   ms
+  200       4519    14.1 ms    558 ms    12.96 ms      1.09x         401   ms
+  250       7518     6.9 ms    512 ms    19.20 ms      0.36x        2067   ms
+  300       9901    16.9 ms    451 ms     2.23 ms      7.58x        3402   ms
+
+UNKNOT:
+  n      crossings  CPU wall  CUDA wall  CUDA gpu  kernel speedup  hybrid wall
+  58         363     6.2 ms    470 ms     0.72 ms      8.6x           3.8 ms
+  80         570     3.0 ms    462 ms     1.17 ms      2.6x           2.4 ms
+  100        931     3.0 ms    469 ms     1.84 ms      1.6x           4.0 ms
+  120       1078     2.6 ms    462 ms     2.44 ms      1.1x           5.3 ms
+  150       1858     3.5 ms    522 ms     4.08 ms      0.86x          11.2 ms
+  200       3146     5.8 ms    449 ms     7.16 ms      0.81x          21.7 ms
+  250       3752     4.8 ms    314 ms    13.04 ms      0.37x          32.1 ms
+  300       6168     8.5 ms    328 ms    19.26 ms      0.44x          54.0 ms
+
+CPU and CUDA agree on all 16 verdicts; both agree with the expected labels
+on all 16; the hybrid agrees on all 16. Whole-file outputs are
+tests/uva11767-giant-knotted-dynnikov.out / -cuda.out and
+tests/uva11767-giant-unknot-dynnikov.out / -cuda.out (stable across re-runs).
+
+The honest conclusion -- there is NO gigantic speedup here:
+------------------------------------------------------------
+The premise was that a large enough knot would make the GPU kernel work
+dwarf the ~0.3-0.45 s CUDA driver-init cost and the CPU search would grow
+with size. Neither holds for Dynnikov on these inputs:
+
+- The CPU is flat at ~3-17 ms at every size, knotted or unknot. It is
+  budget-limited BY DESIGN: for a knotted case it runs one plateau round
+  (step budget 8000 at N=300, shrinking with N) and then defaults to
+  "knotted" -- it does not search until it proves anything. For an unknot
+  it follows the greedy descent cascade down to N=2 in milliseconds.
+  So the CPU's giant-case "knotted" verdicts are budget-expiry defaults,
+  not completed searches (same caveat as in the solver headers). Its
+  giant-case "straightened" verdicts ARE completed reductions -- genuine
+  proofs. The independent evidence the giant knotted cases really are
+  knotted is the hybrid solver (Jones/Alexander layers, 3.4 s on the
+  n=300 case) plus the random-grid construction.
+- The CUDA kernel is 0.7-19 ms per case -- comparable to the CPU, often
+  slower (kernel speedups 0.36x-8.6x, mostly below 1x, no systematic growth
+  with n; the kernel time depends on the random walk's luck as much as on
+  size). The best kernel speedup in the sweep is 7.6x (n=300 knotted,
+  re-checked with 7 reps: CPU 14.8 ms, GPU 2.29 ms, 6.5x).
+- End-to-end, a single-case CUDA invocation is 20-150x SLOWER than the CPU
+  (CUDA wall ~330-560 ms, almost all driver init). Batching cases in one
+  invocation amortizes the init (all 8 knotted cases in 228 ms wall), but
+  the per-case kernel time is still comparable to the CPU, so even batched
+  the CUDA binary does not win on these inputs.
+
+Contrast with the 1000-case suite, where the GPU kernels ARE 18.4x faster
+than CPU Dynnikov in aggregate (77 ms vs 1,420 ms): there the CPU's total
+is dominated by many mid-size cases where its walk runs longer, while here
+each giant case is answered by the CPU in milliseconds.
+
+A hard unknot was also attempted and failed to materialize: a Phi-biased
+scramble was greedily simplified in Python (single commutations +
+destabilizations) to a Phi local minimum with no length-1 edge (n=150 -> N=54,
+162 crossings; n=200 -> N=52, 140 crossings) -- but the C++ solver's
+multi-step slides reduce those diagrams in 2-4 ms. So no construction found
+so far makes CPU Dynnikov slow; the budgeted design answers in milliseconds
+on everything built. Extending the sweep to n=600/1000 was abandoned:
+Python generation (render + trace over a 2001x1999 ASCII grid) was too slow
+to be worth it, and the flat CPU trend gives no reason to expect a different
+story there -- the CPU's per-case work is capped by its step budget, not by
+the diagram size.
+
+Bottom line: for Dynnikov, the GPU's advantage is real on the 1000-case
+suite in aggregate but does not grow into a gigantic per-case speedup at
+giant sizes, because the CPU solver gives up (knotted) or cascades down
+(unknot) in milliseconds either way. If a gigantic speedup is wanted, the
+input has to make the CPU actually search -- a hard unknot that stalls
+greedy descent AND the random walk -- and no such construction is known in
+this repo yet.
