@@ -16,6 +16,40 @@ against each other.
 
 See [PROBLEM.md](PROBLEM.md) for the full UVa problem statement.
 
+## Web demo — learn by pulling string
+
+**Live: [https://jaher.github.io/knots/](https://jaher.github.io/knots/)** (deployed from
+[`web/`](web/) by GitHub Actions on every push to `main`).
+
+The demo is a learning tool, not just a visualisation. Each diagram is a string curled
+on a table with two free ends; press **Pull the ends** and a verlet rope simulation
+with segment–segment self-collision draws the ends apart — genuinely simulated, not a
+canned morph. An unknot slides apart into a straight string; a knot draws tight and
+jams, because the strands cannot pass through each other. The seven bundled cases are
+taken from the 1000-case suite and each names the knot and explains what the pull
+demonstrates: the trefoil, the sample unknot that differs from it by one crossing, a
+straight string, the figure-eight, the pretzel P(−3, 5, 7) (whose Alexander polynomial
+is 1, so the Alexander solver alone calls it straightened), a scrambled unknot that
+looks hopelessly tangled but straightens, and a scrambled known knot that stays knotted.
+You can also paste your own ASCII grid and pull it.
+
+Next to the 3D view, an **Invariants** panel shows the calculation the solvers use,
+for the selected case — the Alexander polynomial step by step (crossings →
+Wirtinger presentation → Fox-derivative Alexander matrix → determinant → Δ(t)),
+the Jones polynomial (Kauffman-bracket state sum), the dihedral quandle colouring
+counts (R₃ and R₅), and the Dynnikov grid complexity (N before and after reduction).
+Every number is precomputed from the repo's own solvers and embedded in
+[`web/cases.json`](web/cases.json), so the page shows exactly what the programs
+compute; a live Alexander computation for pasted custom grids is not built in.
+Each invariant carries a one-line explanation of what it tells you — including the
+cases where an invariant is blind (Δ(t) = 1 and the small quandles both fail on the
+pretzel, which is why the Jones polynomial and the pull matter).
+
+Caveat: the rope is a simulation, not a proof. A knot that jams in the simulation is
+evidence, not a theorem, and a very tangled unknot can take a while to work itself
+out. The physics was verified in Node on all seven bundled cases (the simulated
+pull agrees with the test-suite verdict on every one).
+
 ## Solutions
 
 Four independent solutions, each self-contained in exactly one file. All four
