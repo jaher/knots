@@ -8,9 +8,11 @@ the diagram is the unknot. The motivating puzzle is
 but that problem is a small piece of the repo, not the point: the point is
 the mathematics — the Alexander polynomial, the Jones polynomial, quandle
 colorings, and Dynnikov's monotonic grid reductions — each implemented from
-scratch as an independent single-file solution, and a 1000-case test suite
-spanning classic knots to dense large grids to compare them against each
-other.
+scratch as an independent single-file solution, a 1000-case test suite
+spanning classic knots to dense large grids, and a 28-case classic-knots
+file with one named diagram per knot (the 26 Rolfsen knots the big suite
+misses, plus the Conway and Kinoshita–Terasaka mutants) to compare them
+against each other.
 
 See [PROBLEM.md](PROBLEM.md) for the full UVa problem statement.
 
@@ -143,6 +145,58 @@ hybrid 574/574, Dynnikov 574/574, CUDA 574/574. The 426 unknown-label cases are 
 across all four. No case exceeds the 10 s limit (slowest single case 7.38 s,
 a dense n=58 grid with 473 crossings, for the Alexander solver). Note the problem statement says "at most 80 cases", but
 all three programs loop with no case cap, so the 1000-case file runs as-is.
+
+### Classic knots
+
+The classic knots are the heart of this repo's knot-theory content — the
+named knots a student meets first — so they get their own file, one case per
+knot, each named in the expected file. `tests/uva11767-classic.in` has 28
+cases: the 26 prime knots through 8 crossings that the 1000-case suite does
+*not* already cover, plus the two famous Alexander-trivial mutants, the
+Conway knot (11n_34) and the Kinoshita–Terasaka knot (11n_42).
+
+The 1000-case suite already covers 9 of the 35 Rolfsen knots by
+name/construction — 3_1, 5_1, 7_1 as torus knots T(2,3), T(2,5), T(2,7);
+4_1, 5_2, 6_1, 7_2, 8_1 as twist knots P(1,1,−3), P(1,1,3), P(1,1,−5),
+P(1,1,5), P(1,1,−7); 7_4 as the pretzel P(1,3,3) and 8_1 again as P(1,−3,5)
+(the pretzel matches were checked by Alexander + Jones against the Rolfsen
+table). The 26 cases here are the rest: 6_2, 6_3, 7_3, 7_5, 7_6, 7_7,
+8_2–8_21. (The 1000-case suite's random and dense grids may contain further
+Rolfsen knots by accident; only named/construction coverage counts here.)
+
+Each diagram is the closure of a braid word from KnotInfo
+(`tests/generator/knotinfo_rolfsen.json`), negated — this builder's +i is the
+mirror of KnotInfo's +i, so negating gives the KnotInfo-handed knot — built by
+`tests/generator/braid.py` and opened with `open_top`. Every case is verified
+before inclusion by `tests/generator/gen_classic.py`: a valid single-string
+diagram, the Alexander polynomial matching KnotInfo (up to ±t^k), and the
+Jones polynomial (Kauffman-bracket state sum, `tests/generator/jones.py`)
+matching KnotInfo exactly. Conway and KT have Δ = 1 and share the same Jones
+polynomial — they are mutants — and are distinguished by their braid words and
+their Dowker–Thistlethwaite codes, which differ (recorded in
+`tests/uva11767-classic.summary.txt`). Some KnotInfo braid words are
+non-minimal, so a diagram can have more crossings than the knot's minimum
+(e.g. 8_3 is a 10-crossing diagram of an 8-crossing knot); the knot type is
+what is verified, not minimality. `tests/generator/gen_classic.py` is
+deterministic and reproduces the `.in` exactly (sha256-verified).
+
+Result (see the summary file for detail): the four programs agree on 26/28.
+The two disagreements are cases 27–28, Conway and KT — the Alexander solver
+answers `straightened` there, its documented blind spot, since both are
+Δ = 1; hybrid, Dynnikov, and CUDA all answer `knotted` (28/28 each), and the
+CUDA verdicts are byte-identical to Dynnikov's. No timeouts, no crashes; the
+CUDA run is slower end-to-end than CPU Dynnikov on these tiny cases
+(~0.6 s of CUDA init per case), the same init-cost effect as on the
+200-case file.
+
+The Whitehead doubles of the trefoil and the figure-eight are *not* in this
+file: no valid construction was found. The doubled-braid + clasp route was
+tried — the 2-cable verifies (2 components) — but appending a twist/swap on
+the last two strands gives twisted doubles with Δ ≠ 1, and the Whitehead
+clasp is a non-braid tangle that needs the closure arcs, not an appended
+braid word, so the braid builder cannot express it. A Whitehead double needs
+a different construction (a PD/DT-code diagram, or a direct ASCII clasp
+pattern).
 
 ## Complexity
 
