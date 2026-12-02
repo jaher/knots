@@ -10,7 +10,7 @@ See [PROBLEM.md](PROBLEM.md) for the full statement.
 ## Solutions
 
 Three independent single-file C++17 solutions, standard library only, each
-self-contained in exactly one `.cc` file. Both read from stdin and write
+self-contained in exactly one `.cc` file. All three read from stdin and write
 `Case X: straightened` or `Case X: knotted` per case.
 
 - [`uva11767-alexander.cc`](uva11767-alexander.cc) — Alexander polynomial via
@@ -39,9 +39,16 @@ self-contained in exactly one `.cc` file. Both read from stdin and write
   layer proves knotted. Empirically it decides everything tested, including
   Alexander-trivial knots (Conway, pretzels, Whitehead doubles) that the
   Alexander solution alone cannot see, and dense 120x120 grids.
-- `uva11767-dynnikov.cc` — Dynnikov monotonic grid simplification
-  (Dynnikov 2006): greedily simplify the grid diagram with exchange moves and
-  destabilizations that never increase complexity. In progress.
+- [`uva11767-dynnikov.cc`](uva11767-dynnikov.cc) — Pure Dynnikov monotonic
+  grid simplification (Dynnikov 2006): convert the ASCII diagram to a
+  rectangular (grid) diagram, then reduce it with exchange moves
+  (commutations) and destabilizations that never increase the grid size N. A
+  diagram that reduces to N = 2 is the unknot; a rigid state whose exchange
+  graph is exhausted without a destabilization is provably knotted. Header
+  carries the full method description and references (Dynnikov 2006, Cromwell
+  1995). Caveat: the exchange-graph search is exhaustive for N <= 9, but for
+  larger N the exchange walk is budget-limited, so a "knotted" verdict on
+  budget expiry is a practical default rather than a proof.
 
 ## Build and test
 
@@ -55,6 +62,11 @@ g++ -O2 -std=c++17 -o uva11767-hybrid uva11767-hybrid.cc
 ./uva11767-hybrid < tests/uva11767-sample.in      # expect tests/uva11767-sample.out
 ./uva11767-hybrid < tests/uva11767-extra.in       # expect tests/uva11767-extra.out
 ./uva11767-hybrid < tests/uva11767-mirror.in      # expect tests/uva11767-mirror.out
+
+g++ -O2 -std=c++17 -o uva11767-dynnikov uva11767-dynnikov.cc
+./uva11767-dynnikov < tests/uva11767-sample.in    # expect tests/uva11767-sample.out
+./uva11767-dynnikov < tests/uva11767-extra.in     # expect tests/uva11767-extra.out
+./uva11767-dynnikov < tests/uva11767-mirror.in    # expect tests/uva11767-mirror.out
 ```
 
 ## Complexity
@@ -70,5 +82,5 @@ no polynomial worst-case bound either, and it is a practical solver rather
 than a proven decision procedure. The Dynnikov procedure is a genuine decision
 procedure: greedy, terminating, and correct, with cheap local moves, but its
 total number of moves has no known polynomial bound in the worst case. In
-practice both are instant on this problem's data (the samples have 3 crossings;
+practice all three are instant on this problem's data (the samples have 3 crossings;
 grids are at most 120x120).
