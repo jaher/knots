@@ -69,6 +69,37 @@ g++ -O2 -std=c++17 -o uva11767-dynnikov uva11767-dynnikov.cc
 ./uva11767-dynnikov < tests/uva11767-mirror.in    # expect tests/uva11767-mirror.out
 ```
 
+### 200-case suite
+
+`tests/uva11767-200.in` is a single 200-case file spanning classic knots to
+complex large knots: the 6 existing tests, torus knots T(2,q), twist knots,
+pretzel knots (including the Alexander-trivial P(−3,5,7) and P(−5,7,17)),
+connected sums, scrambled unknots and scrambled known knots (proven by grid
+moves), random grids, and dense large grids up to 117×115 with 369 crossings.
+`tests/uva11767-200.expected` records the expected label per case (98 knotted,
+34 straightened, 68 unknown — the unknowns have no construction proof and rely
+on three-way agreement). `tests/uva11767-200.summary.txt` records the run.
+The suite is generated deterministically by `tests/generator/gen200.py`
+(Python, stdlib only); re-running it reproduces the `.in` file exactly.
+
+```sh
+for p in alexander hybrid dynnikov; do
+  g++ -O2 -std=c++17 -o uva11767-$p uva11767-$p.cc
+  ./uva11767-$p < tests/uva11767-200.in > tests/uva11767-200-$p.out
+done
+diff tests/uva11767-200-alexander.out tests/uva11767-200-hybrid.out
+diff tests/uva11767-200-alexander.out tests/uva11767-200-dynnikov.out
+```
+
+Result (see the summary file for detail): the three programs agree on 198/200.
+The two disagreements are cases 31–32, the Alexander-trivial pretzels — the
+Alexander solver answers `straightened` there (its determinant test cannot see
+a Δ = 1 knot; the known Conway blind spot), while the hybrid and Dynnikov
+solvers both answer `knotted`. Against the 132 known labels: Alexander 130/132,
+hybrid 132/132, Dynnikov 132/132. No case exceeds the 10 s limit (slowest
+single case 2.71 s). Note the problem statement says "at most 80 cases", but
+all three programs loop with no case cap, so the 200-case file runs as-is.
+
 ## Complexity
 
 Unknot recognition is in NP ∩ co-NP (co-NP side assuming GRH, Kuperberg 2014)

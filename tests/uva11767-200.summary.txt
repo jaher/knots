@@ -1,0 +1,41 @@
+UVa 11767 — 200-case test suite run summary
+============================================
+Input:    tests/uva11767-200.in (200 cases, max 117x115, max 369 crossings)
+Expected: tests/uva11767-200.expected (98 knotted, 34 straightened, 68 unknown)
+Generator: tests/generator/gen200.py (deterministic, reproduces the .in exactly)
+Binaries: g++ -std=c++17 -O2 -Wall -Wextra (clean compile, no warnings)
+
+Whole-file runtimes (200 cases):
+  alexander: 14.6 s (slowest single case 2.71 s, case 141, dense n=58 grid)
+  hybrid:     0.4 s (slowest single case 0.01 s)
+  dynnikov:   1.1 s (slowest single case 0.03 s)
+No case exceeded the 10 s per-case limit. No timeouts.
+
+Three-way agreement: 198/200
+  Disagreements (2): cases 31 and 32 only.
+    Case 31: pretzel P(-3,5,7), Alexander-trivial (Delta=1), knotted by
+      construction. alexander=straightened, hybrid=knotted, dynnikov=knotted.
+    Case 32: pretzel P(-5,7,17), Alexander-trivial (Delta=1), knotted by
+      construction. alexander=straightened, hybrid=knotted, dynnikov=knotted.
+  The Alexander solver's determinant test cannot distinguish a Delta=1 knot
+  from the unknot (the known Conway blind spot, documented in its header);
+  the hybrid and Dynnikov solvers both get these right.
+
+Correct vs known expected labels (132 known, 68 unknown):
+  alexander: 130/132 (misses only the two Alexander-trivial knots)
+  hybrid:    132/132
+  dynnikov:  132/132
+
+Unknown ground-truth cases (68): all three programs agree on all 68
+  (39 straightened, 29 knotted by unanimous verdict).
+
+Composition: 6 existing tests; 10 torus T(2,q); 14 twist knots; 20 pretzels
+(incl. the two Alexander-trivial ones); 20 composites (connected sums);
+30 scrambled unknots (proven by grid moves); 20 scrambled known knots
+(proven by grid moves); 40 random grids; 30 dense large grids (n up to 58);
+10 torus mirrors.
+Omitted (noted, not faked): the Conway knot and Whitehead doubles — no
+valid construction was available in the generator; random braid closures
+were skipped (grid diagrams cover the random/complex cases).
+Note: the problem statement says "at most 80 cases", but all three programs
+loop with no case cap, so the 200-case file runs as-is.
