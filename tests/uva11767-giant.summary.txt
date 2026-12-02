@@ -26,66 +26,91 @@ Crossings (from the generator's trace):
   knotted 345   674  1179  1902  2384  4519  7518  9901
   unknot  363   570   931  1078  1858  3146  3752  6168
 
+CPU plateau step budget: 1000 (flat)
+--------------------------------------
+The CPU solver's stage-3 plateau walk uses a step budget tiered by N
+(120000 / 80000 / 40000 / 20000 / 8000 / 2000). For this benchmark the
+budget is a flat 1000 steps for every giant case, set with the environment
+variable UVA_DYNNIKOV_STEP_BUDGET=1000 (added to uva11767-dynnikov.cc;
+when the variable is unset the solver behaves exactly as before -- the
+1000-case output is byte-identical to the committed
+tests/uva11767-1000-dynnikov.out with the variable unset, and the 3 repo
+tests pass). The probe period still comes from the tier, so with a 1000-step
+budget the periodic greedy-descent probe fires at most once per round --
+never for N in (200, 600], where the period is 2000. Runner:
+tests/generator/run_giant_b1000.py.
+
 Result (DGX 1 GB10, median of 3 runs per case, single-case invocations;
-CPU wall = process wall of ./dynnikov; CUDA wall = process wall of
-./cuda-dynnikov; CUDA gpu = gpu_total from UVA_CUDA_STATS=1; kernel
-speedup = CPU wall / CUDA gpu; the hybrid solver ran as an independent
-oracle and agrees on every case):
+CPU wall = process wall of ./dynnikov with UVA_DYNNIKOV_STEP_BUDGET=1000;
+CUDA wall = process wall of ./cuda-dynnikov; CUDA gpu = gpu_total from
+UVA_CUDA_STATS=1; kernel speedup = CPU wall / CUDA gpu; the hybrid solver
+ran as an independent oracle and agrees on every case):
 
 KNOTTED:
   n      crossings  CPU wall  CUDA wall  CUDA gpu  kernel speedup  hybrid wall
-  58         345     6.3 ms    462 ms     9.07 ms      0.69x           4.0 ms
-  80         674     6.8 ms    467 ms    14.07 ms      0.48x          13.2 ms
-  100       1179     5.8 ms    495 ms     9.18 ms      0.63x          35.5 ms
-  120       1902     7.0 ms    540 ms    11.34 ms      0.62x          73.6 ms
-  150       2384     6.0 ms    557 ms    11.00 ms      0.55x         122   ms
-  200       4519    14.1 ms    558 ms    12.96 ms      1.09x         401   ms
-  250       7518     6.9 ms    512 ms    19.20 ms      0.36x        2067   ms
-  300       9901    16.9 ms    451 ms     2.23 ms      7.58x        3402   ms
+  58         345     1.83 ms   295 ms      9.16 ms      0.20x           4.71 ms
+  80         674     1.64 ms   304 ms     14.08 ms      0.12x          12.43 ms
+  100       1179     2.89 ms   299 ms      9.19 ms      0.31x          39.62 ms
+  120       1902     3.27 ms   305 ms     11.29 ms      0.29x          70.42 ms
+  150       2384     2.59 ms   297 ms     10.95 ms      0.24x         109.45 ms
+  200       4519     3.66 ms   303 ms     12.95 ms      0.28x         405.34 ms
+  250       7518     7.09 ms   319 ms     19.20 ms      0.37x        2066.97 ms
+  300       9901    11.52 ms   298 ms      2.27 ms      5.07x        3399.58 ms
 
 UNKNOT:
   n      crossings  CPU wall  CUDA wall  CUDA gpu  kernel speedup  hybrid wall
-  58         363     6.2 ms    470 ms     0.72 ms      8.6x           3.8 ms
-  80         570     3.0 ms    462 ms     1.17 ms      2.6x           2.4 ms
-  100        931     3.0 ms    469 ms     1.84 ms      1.6x           4.0 ms
-  120       1078     2.6 ms    462 ms     2.44 ms      1.1x           5.3 ms
-  150       1858     3.5 ms    522 ms     4.08 ms      0.86x          11.2 ms
-  200       3146     5.8 ms    449 ms     7.16 ms      0.81x          21.7 ms
-  250       3752     4.8 ms    314 ms    13.04 ms      0.37x          32.1 ms
-  300       6168     8.5 ms    328 ms    19.26 ms      0.44x          54.0 ms
+  58         363     1.96 ms   297 ms      0.73 ms      2.68x           2.61 ms
+  80         570     2.08 ms   291 ms      1.18 ms      1.76x           2.86 ms
+  100        931     2.47 ms   293 ms      1.83 ms      1.35x           4.45 ms
+  120       1078     1.46 ms   286 ms      2.45 ms      0.60x           3.33 ms
+  150       1858     2.34 ms   291 ms      4.08 ms      0.57x           5.82 ms
+  200       3146     3.05 ms   298 ms      7.18 ms      0.42x          12.48 ms
+  250       3752     6.17 ms   298 ms     13.06 ms      0.47x          18.05 ms
+  300       6168     7.79 ms   306 ms     19.25 ms      0.40x          39.72 ms
 
 CPU and CUDA agree on all 16 verdicts; both agree with the expected labels
-on all 16; the hybrid agrees on all 16. Whole-file outputs are
-tests/uva11767-giant-knotted-dynnikov.out / -cuda.out and
-tests/uva11767-giant-unknot-dynnikov.out / -cuda.out (stable across re-runs).
+on all 16; the hybrid agrees on all 16. No verdict flipped when the budget
+was cut from the tiered table (8000-40000 for these sizes) to a flat 1000:
+whole-file CPU outputs with UVA_DYNNIKOV_STEP_BUDGET=1000 are byte-identical
+to the committed tests/uva11767-giant-*-dynnikov.out, and the CUDA whole-file
+outputs are byte-identical to the committed tests/uva11767-giant-*-cuda.out.
+(The 1000-case suite is likewise unaffected by the cut: 0 differing lines
+with the variable set to 1000, so no case in the suite needs more than 1000
+plateau steps to reach its verdict.)
 
-The honest conclusion -- there is NO gigantic speedup here:
+The honest conclusion -- there is NO gigantic speedup here, and a 1000-step
+budget makes the case stronger, not weaker:
 ------------------------------------------------------------
 The premise was that a large enough knot would make the GPU kernel work
-dwarf the ~0.3-0.45 s CUDA driver-init cost and the CPU search would grow
+dwarf the ~0.3 s CUDA driver-init cost and the CPU search would grow
 with size. Neither holds for Dynnikov on these inputs:
 
-- The CPU is flat at ~3-17 ms at every size, knotted or unknot. It is
+- The CPU is flat at ~1.5-11.5 ms at every size, knotted or unknot, and a
+  1000-step budget makes it faster still (tiered-budget CPU walls were
+  ~3-17 ms; with budget 1000 the knotted cases drop to 1.6-11.5 ms). It is
   budget-limited BY DESIGN: for a knotted case it runs one plateau round
-  (step budget 8000 at N=300, shrinking with N) and then defaults to
-  "knotted" -- it does not search until it proves anything. For an unknot
-  it follows the greedy descent cascade down to N=2 in milliseconds.
-  So the CPU's giant-case "knotted" verdicts are budget-expiry defaults,
-  not completed searches (same caveat as in the solver headers). Its
-  giant-case "straightened" verdicts ARE completed reductions -- genuine
-  proofs. The independent evidence the giant knotted cases really are
-  knotted is the hybrid solver (Jones/Alexander layers, 3.4 s on the
-  n=300 case) plus the random-grid construction.
+  and then defaults to "knotted" -- it does not search until it proves
+  anything. For an unknot it follows the greedy descent cascade down to
+  N=2 in milliseconds. So the CPU's giant-case "knotted" verdicts are
+  budget-expiry defaults, not completed searches (same caveat as in the
+  solver headers). Its giant-case "straightened" verdicts ARE completed
+  reductions -- genuine proofs. The independent evidence the giant knotted
+  cases really are knotted is the hybrid solver (Jones/Alexander layers,
+  3.4 s on the n=300 case) plus the random-grid construction.
 - The CUDA kernel is 0.7-19 ms per case -- comparable to the CPU, often
-  slower (kernel speedups 0.36x-8.6x, mostly below 1x, no systematic growth
+  slower (kernel speedups 0.12x-5.1x, mostly below 1x, no systematic growth
   with n; the kernel time depends on the random walk's luck as much as on
-  size). The best kernel speedup in the sweep is 7.6x (n=300 knotted,
-  re-checked with 7 reps: CPU 14.8 ms, GPU 2.29 ms, 6.5x).
-- End-to-end, a single-case CUDA invocation is 20-150x SLOWER than the CPU
-  (CUDA wall ~330-560 ms, almost all driver init). Batching cases in one
-  invocation amortizes the init (all 8 knotted cases in 228 ms wall), but
-  the per-case kernel time is still comparable to the CPU, so even batched
-  the CUDA binary does not win on these inputs.
+  size). The best kernel speedup in the sweep is 5.1x (n=300 knotted) --
+  down from 7.6x under the tiered budget, because the CPU got faster while
+  the kernel times are essentially unchanged from the tiered-budget sweep
+  (e.g. 9.16 vs 9.07 ms, 14.08 vs 14.07 ms, 2.27 vs 2.23 ms): the kernel
+  work is the same, only the CPU side shrank.
+- End-to-end, a single-case CUDA invocation is 25-200x SLOWER than the CPU
+  (CUDA wall ~286-319 ms this run, almost all driver init; it was 314-558 ms
+  in the tiered-budget run -- the init cost varies run to run). Batching
+  cases in one invocation amortizes the init (all 8 knotted cases in 228 ms
+  wall in the earlier run), but the per-case kernel time is still comparable
+  to the CPU, so even batched the CUDA binary does not win on these inputs.
 
 Contrast with the 1000-case suite, where the GPU kernels ARE 18.4x faster
 than CPU Dynnikov in aggregate (77 ms vs 1,420 ms): there the CPU's total
@@ -107,7 +132,7 @@ the diagram size.
 Bottom line: for Dynnikov, the GPU's advantage is real on the 1000-case
 suite in aggregate but does not grow into a gigantic per-case speedup at
 giant sizes, because the CPU solver gives up (knotted) or cascades down
-(unknot) in milliseconds either way. If a gigantic speedup is wanted, the
-input has to make the CPU actually search -- a hard unknot that stalls
-greedy descent AND the random walk -- and no such construction is known in
-this repo yet.
+(unknot) in milliseconds either way -- and cutting its budget to a flat 1000
+only makes it faster. If a gigantic speedup is wanted, the input has to make
+the CPU actually search -- a hard unknot that stalls greedy descent AND the
+random walk -- and no such construction is known in this repo yet.

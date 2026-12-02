@@ -194,21 +194,26 @@ honest conclusion are in `tests/uva11767-giant.summary.txt`.
 
 The result is the opposite of what was expected, and it is worth stating
 plainly: **there is no gigantic speedup here.** CPU Dynnikov is flat at
-~3–17 ms at every size, knotted or unknot, because it is budget-limited by
-design — for a knotted case it runs one plateau round and then defaults to
-"knotted", and for an unknot it follows the greedy cascade down to N=2 in
-milliseconds. The CUDA kernel is 0.7–19 ms per case — comparable, often
-slower (kernel speedups 0.36x–8.6x, mostly below 1x, no systematic growth
-with n); the best in the sweep is 7.6x on the n=300 knotted case (9,901
-crossings; re-checked with 7 reps: CPU 14.8 ms, GPU 2.29 ms, 6.5x). And
-end-to-end a single-case CUDA invocation is 20–150x *slower* than the CPU,
-because the ~0.3–0.45 s driver-init cost dominates both. CPU and CUDA agree
+~1.5–11.5 ms at every size, knotted or unknot, with a flat 1000-step plateau
+budget (`UVA_DYNNIKOV_STEP_BUDGET=1000`, a benchmark-only override in
+`uva11767-dynnikov.cc` — the default tiered budget is unchanged) — for a
+knotted case it runs one plateau round and then defaults to "knotted", and
+for an unknot it follows the greedy cascade down to N=2 in milliseconds.
+The CUDA kernel is 0.7–19 ms per case — comparable, often slower (kernel
+speedups 0.12x–5.1x, mostly below 1x, no systematic growth with n); the best
+in the sweep is 5.1x on the n=300 knotted case (9,901 crossings; it was
+7.6x under the tiered budget, and the drop is because the CPU got faster,
+not because the kernel slowed — kernel times are essentially unchanged).
+And end-to-end a single-case CUDA invocation is 25–200x *slower* than the
+CPU, because the ~0.3 s driver-init cost dominates both. CPU and CUDA agree
 on all 16 verdicts, and the hybrid solver (as an independent oracle) agrees
-on all 16 too. Note the asymmetry in what the verdicts mean: the CPU's
-giant-case "straightened" verdicts are completed reductions (genuine proofs),
-while its giant-case "knotted" verdicts are budget-expiry defaults — the
-independent evidence those cases really are knotted is the hybrid solver
-(Jones/Alexander layers, 3.4 s on the n=300 case) plus the random-grid
+on all 16 too — cutting the budget from the tiered table to a flat 1000
+flipped no verdict anywhere, and the whole-file outputs are byte-identical
+to the committed ones. Note the asymmetry in what the verdicts mean: the
+CPU's giant-case "straightened" verdicts are completed reductions (genuine
+proofs), while its giant-case "knotted" verdicts are budget-expiry defaults
+— the independent evidence those cases really are knotted is the hybrid
+solver (Jones/Alexander layers, 3.4 s on the n=300 case) plus the random-grid
 construction. A hard unknot was also attempted — a Phi-biased scramble
 greedily simplified to a Phi local minimum with no length-1 edge (N=54, 162
 crossings) — but the C++ solver's multi-step slides reduce it in 2–4 ms, so

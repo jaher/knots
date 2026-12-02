@@ -75,12 +75,15 @@
 //        unbiased random exchange slides / single commutations at fixed N,
 //        immediately destabilizing and resetting stagnation whenever any edge
 //        hits length 1, until either N == 2 ("straightened") or the plateau
-//        budget expires ("knotted").
+//        budget expires ("knotted"). The plateau step budget is tiered by N
+//        (see is_unknot_dynnikov); UVA_DYNNIKOV_STEP_BUDGET overrides it with
+//        a flat value (benchmark use only -- e.g. 1000 for the giant cases).
 // ============================================================================
 
 #include <algorithm>
 #include <array>
 #include <cstdint>
+#include <cstdlib>
 #include <iostream>
 #include <queue>
 #include <random>
@@ -1078,6 +1081,14 @@ bool is_unknot_dynnikov(GridDiagram G) {
         else if (G.N <= 200) { step_budget = 20000; probe_period = 1000; }
         else if (G.N <= 600) { step_budget = 8000; probe_period = 2000; }
         else { step_budget = 2000; probe_period = 1000; }
+        // Benchmark override: UVA_DYNNIKOV_STEP_BUDGET replaces the tiered
+        // plateau step budget with a flat value (e.g. 1000 for the giant-knot
+        // benchmark). Default behavior is unchanged when it is unset; the
+        // probe period still comes from the tier above.
+        if (const char* env_budget = getenv("UVA_DYNNIKOV_STEP_BUDGET")) {
+            int b = atoi(env_budget);
+            if (b > 0) step_budget = b;
+        }
         bool reduced = false;
 
         for (int step = 1; step <= step_budget && stage3_work < MAX_STAGE3_WORK; ++step) {
