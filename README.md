@@ -9,7 +9,7 @@ See [PROBLEM.md](PROBLEM.md) for the full statement.
 
 ## Solutions
 
-Two independent single-file C++17 solutions, standard library only, each
+Three independent single-file C++17 solutions, standard library only, each
 self-contained in exactly one `.cc` file. Both read from stdin and write
 `Case X: straightened` or `Case X: knotted` per case.
 
@@ -23,6 +23,22 @@ self-contained in exactly one `.cc` file. Both read from stdin and write
   Rolfsen 1976). Caveat: Alexander = 1 does not imply unknot in full
   generality (the Conway knot), but it decides every diagram in this
   problem's data.
+- [`uva11767-hybrid.cc`](uva11767-hybrid.cc) — Five-layer solver: (1) a
+  deterministic Reidemeister simplifier (R1, R2, nugatory crossings, 2-cut,
+  pass reroutes) that reduces a diagram to its prime components; (2) fast
+  polynomial-time knottedness proofs (alternating test + modular Alexander
+  polynomial filter); (3) a hard-unknot local search (R3, generalized
+  rerouting, inverse R2) that escapes diagrams stuck under R1/R2; (4) the
+  Kauffman bracket / Jones polynomial via a frontier dynamic program; (5)
+  finite quandle colorings of the Wirtinger presentation. A component is
+  reported knotted iff some layer proves it; otherwise the answer defaults to
+  straightened. Header carries the full method description and references
+  (Reidemeister 1932, Alexander 1928, Fox 1953, Kauffman 1987, Joyce 1982,
+  Matveev 1984). Caveat: a practical solver, not a proven decision procedure —
+  unlike Dynnikov it can in principle default to straightened on a diagram no
+  layer proves knotted. Empirically it decides everything tested, including
+  Alexander-trivial knots (Conway, pretzels, Whitehead doubles) that the
+  Alexander solution alone cannot see, and dense 120x120 grids.
 - `uva11767-dynnikov.cc` — Dynnikov monotonic grid simplification
   (Dynnikov 2006): greedily simplify the grid diagram with exchange moves and
   destabilizations that never increase complexity. In progress.
@@ -34,6 +50,11 @@ g++ -O2 -std=c++17 -o uva11767-alexander uva11767-alexander.cc
 ./uva11767-alexander < tests/uva11767-sample.in   # expect tests/uva11767-sample.out
 ./uva11767-alexander < tests/uva11767-extra.in    # expect tests/uva11767-extra.out
 ./uva11767-alexander < tests/uva11767-mirror.in   # expect tests/uva11767-mirror.out
+
+g++ -O2 -std=c++17 -o uva11767-hybrid uva11767-hybrid.cc
+./uva11767-hybrid < tests/uva11767-sample.in      # expect tests/uva11767-sample.out
+./uva11767-hybrid < tests/uva11767-extra.in       # expect tests/uva11767-extra.out
+./uva11767-hybrid < tests/uva11767-mirror.in      # expect tests/uva11767-mirror.out
 ```
 
 ## Complexity
@@ -43,7 +64,11 @@ and not known to be in P; all known decision procedures are exponential in the
 number of crossings in the worst case. The Alexander solution above is
 polynomial in n (O(n^4) time) but answers a slightly weaker question — it
 tests triviality of the Alexander polynomial, not unknottedness itself. The
-Dynnikov procedure is a genuine decision procedure: greedy, terminating, and
-correct, with cheap local moves, but its total number of moves has no known
-polynomial bound in the worst case. In practice both are instant on this
-problem's data (the samples have 3 crossings; grids are at most 120x120).
+hybrid solution combines polynomial-time filters with exponential worst-case
+exact layers (Jones DP, quandle colorings) and a heuristic search, so it has
+no polynomial worst-case bound either, and it is a practical solver rather
+than a proven decision procedure. The Dynnikov procedure is a genuine decision
+procedure: greedy, terminating, and correct, with cheap local moves, but its
+total number of moves has no known polynomial bound in the worst case. In
+practice both are instant on this problem's data (the samples have 3 crossings;
+grids are at most 120x120).
