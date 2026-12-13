@@ -7,6 +7,21 @@
 // itself, so the knot tightens and jams; an unknot slides apart and
 // straightens. No canned morph — the outcome is whatever the simulation
 // does. Pure JS, no dependencies, usable from Node for testing.
+//
+// Cosserat-rod upgrade (branch xpbd-cosserat-rope): on top of the verlet
+// chain, each segment carries a material frame — a parallel-transport
+// reference frame along the centerline plus a twist angle theta_i — and
+// the rope gets bending and torsional stiffness as XPBD constraints with
+// physical compliance (alpha, smaller = stiffer), so stiffness is
+// timestep-independent instead of iteration-count-dependent:
+//   bending:  C_i = |p_i - (p_{i-1}+p_{i+1})/2|  (zero for a straight
+//             rope; proportional to curvature x segment length^2)
+//   twist:    C_i = theta_{i+1} - theta_i        (torsional strain)
+// Self-collision broadphase is a spatial hash over segments (was O(n^2));
+// the segment/segment narrow phase and strand friction are unchanged.
+// For an isotropic circular rope twist does not feed back into the
+// centerline (physically correct); frames() exposes the material frames
+// so a textured/asymmetric rope rendering can show twist later.
 
 export class Rope {
     constructor(points, radius, opts = {}) {
@@ -38,6 +53,22 @@ export class Rope {
         this.slackLimit = opts.slackLimit ?? 1.02; // an end only advances while
         // its first segment stays within this multiple of rest length — once
         // the rope is taut the end stops, so a knot is never force-undone
+        // XPBD compliances (alpha): 0 = rigid, larger = softer. Defaults
+        // tuned at DT=1/240, segment ~0.35, radius 0.12: the rope holds a
+        // gentle curve and springs back slowly, but still tightens and
+        // jams in a trefoil and straightens fully as an unknot.
+        this.bendCompliance = opts.bendCompliance ?? 1e-3;
+        this.twistCompliance = opts.twistCompliance ?? 1e-4;
+        // Cosserat state: twist angle per segment (material frame =
+        // parallel-transport reference frame rotated by theta about the
+        // tangent), XPBD Lagrange multipliers, reference-frame directors.
+        this.theta = new Float64Array(Math.max(0, this.n - 1));
+        this._lambdaBend = new Float64Array(Math.max(0, this.n - 2));
+        this._lambdaTwist = new Float64Array(Math.max(0, this.n - 2));
+        this._refNx = new Float64Array(Math.max(0, this.n - 1));
+        this._refNy = new Float64Array(Math.max(0, this.n - 1));
+        this._refNz = new Float64Array(Math.max(0, this.n - 1));
+        this._stamp = new Int32Array(Math.max(0, this.n - 1)).fill(-1);
         this.strandFriction = opts.strandFriction ?? 0.8; // tangential grip
         // between strands in contact: without it an over-strand slides
         // across the under-strand with no resistance and crossings evaporate
@@ -107,7 +138,12 @@ export class Rope {
             this._pinEnd(0, t0x, this.endY, t0z, 1);
             this._pinEnd(n - 1, t1x, this.endY, t1z, n - 2);
         }
-        // --- distance constraints + floor (iterated), then ONE collision pass ---
+        // --- distance + bending + twist constraints + floor (iterated),
+        // then ONE collision pass. XPBD multipliers reset each substep. ---
+        this._lambdaBend.fill(0);
+        this._lambdaTwist.fill(0);
+        const bendAlphaTilde = this.bendCompliance / (dt * dt);
+        const twistAlphaTilde = this.twistCompliance / (dt * dt);
         for (let it = 0; it < this.iterations; it++) {
             for (let i = 0; i < n - 1; i++) {
                 let dx = this.px[i + 1] - this.px[i];
@@ -124,6 +160,47 @@ export class Rope {
                 this.px[i] += dx * (w0 / s); this.py[i] += dy * (w0 / s); this.pz[i] += dz * (w0 / s);
                 this.px[i + 1] -= dx * (w1 / s); this.py[i + 1] -= dy * (w1 / s); this.pz[i + 1] -= dz * (w1 / s);
             }
+            // XPBD bending: C = |p_i - midpoint(p_{i-1}, p_{i+1})|
+            // (proportional to curvature x segment length^2), rest 0
+            // (a naturally straight rope). Gradients: dc/dp_i = chat,
+            // dc/dp_{i+-1} = -chat/2. Pinned pull ends have weight 0.
+            // NOTE: a real string is very floppy — compliance much below
+            // the default makes the rope springy enough that bending
+            // tension stalls the pull (slack limit) and the unknot no
+            // longer straightens; that regime is a wire, not a string.
+            for (let i = 1; i < n - 1; i++) {
+                const cx = this.px[i] - (this.px[i - 1] + this.px[i + 1]) / 2;
+                const cy = this.py[i] - (this.py[i - 1] + this.py[i + 1]) / 2;
+                const cz = this.pz[i] - (this.pz[i - 1] + this.pz[i + 1]) / 2;
+                const C = Math.hypot(cx, cy, cz);
+                if (C < 1e-12) continue;
+                const wPrev = (this.pull.active && i - 1 === 0) ? 0 : 1;
+                const wNext = (this.pull.active && i + 1 === n - 1) ? 0 : 1;
+                const denom = 1 + (wPrev + wNext) / 4 + bendAlphaTilde;
+                const dLambda = (-C - bendAlphaTilde * this._lambdaBend[i - 1]) / denom;
+                this._lambdaBend[i - 1] += dLambda;
+                const s = dLambda / C;
+                // Shift previous positions by the same correction: bending
+                // is shape relaxation, and letting the correction become
+                // verlet velocity injects energy that fights the pull and
+                // the collision pass (observed: knot stops tightening).
+                this.px[i] += cx * s; this.py[i] += cy * s; this.pz[i] += cz * s;
+                this.ox[i] += cx * s; this.oy[i] += cy * s; this.oz[i] += cz * s;
+                if (wPrev) { this.px[i - 1] -= cx * s / 2; this.py[i - 1] -= cy * s / 2; this.pz[i - 1] -= cz * s / 2;
+                             this.ox[i - 1] -= cx * s / 2; this.oy[i - 1] -= cy * s / 2; this.oz[i - 1] -= cz * s / 2; }
+                if (wNext) { this.px[i + 1] -= cx * s / 2; this.py[i + 1] -= cy * s / 2; this.pz[i + 1] -= cz * s / 2;
+                             this.ox[i + 1] -= cx * s / 2; this.oy[i + 1] -= cy * s / 2; this.oz[i + 1] -= cz * s / 2; }
+            }
+            // XPBD twist: C = theta_{i+1} - theta_i, rest 0 (untwisted
+            // rope), unit generalized inertia per segment, ends free.
+            for (let i = 0; i < n - 2; i++) {
+                const C = this.theta[i + 1] - this.theta[i];
+                if (Math.abs(C) < 1e-15) continue;
+                const dLambda = (-C - twistAlphaTilde * this._lambdaTwist[i]) / (2 + twistAlphaTilde);
+                this._lambdaTwist[i] += dLambda;
+                this.theta[i] -= dLambda;
+                this.theta[i + 1] += dLambda;
+            }
             for (let i = 0; i < n; i++) if (this.py[i] < r) this.py[i] = r;
             if (this.pull.active) {
                 this._pinEnd(0, t0x, this.endY, t0z, 1);
@@ -138,6 +215,72 @@ export class Rope {
         }
     }
 
+    // Distribute a total twist (radians) linearly along the rope, e.g.
+    // rope.setTwist(4*Math.PI) winds two full turns end to end; the XPBD
+    // twist constraint then relaxes it like a real torsionally elastic rod.
+    setTwist(totalAngle) {
+        const m = this.n - 1;
+        for (let i = 0; i < m; i++) this.theta[i] = totalAngle * (m === 1 ? 1 : i / (m - 1));
+    }
+
+    // Parallel-transport reference frames: directors normal to each
+    // segment tangent, propagated with minimal rotation so the reference
+    // frame itself carries no twist; all material twist lives in theta.
+    _updateRefFrames() {
+        const m = this.n - 1;
+        let nx = 0, ny = 0, nz = 0;
+        for (let i = 0; i < m; i++) {
+            let tx = this.px[i + 1] - this.px[i];
+            let ty = this.py[i + 1] - this.py[i];
+            let tz = this.pz[i + 1] - this.pz[i];
+            const tl = Math.hypot(tx, ty, tz) || 1e-9;
+            tx /= tl; ty /= tl; tz /= tl;
+            if (i === 0) {
+                // seed with the world axis least aligned with the tangent
+                const ax = Math.abs(tx) < 0.9 ? 1 : 0, ay = Math.abs(tx) < 0.9 ? 0 : 1;
+                nx = ax - tx * (ax * tx + ay * ty);
+                ny = ay - ty * (ax * tx + ay * ty);
+                nz = -tz * (ax * tx + ay * ty);
+            } else {
+                const d = nx * tx + ny * ty + nz * tz; // project out tangent
+                nx -= tx * d; ny -= ty * d; nz -= tz * d;
+            }
+            let nl = Math.hypot(nx, ny, nz);
+            if (nl < 1e-9) { // tangent flipped: reseed perpendicular
+                nx = Math.abs(tx) < 0.9 ? 1 - tx * tx : -tx * ty;
+                ny = Math.abs(tx) < 0.9 ? -tx * ty : 1 - ty * ty;
+                nz = -tx * tz;
+                nl = Math.hypot(nx, ny, nz) || 1e-9;
+            }
+            nx /= nl; ny /= nl; nz /= nl;
+            this._refNx[i] = nx; this._refNy[i] = ny; this._refNz[i] = nz;
+        }
+    }
+
+    // Material frame per segment: {t, d1, d2} unit vectors, where
+    // d1/d2 are the reference directors rotated by theta about t.
+    frames() {
+        this._updateRefFrames();
+        const out = [];
+        for (let i = 0; i < this.n - 1; i++) {
+            let tx = this.px[i + 1] - this.px[i];
+            let ty = this.py[i + 1] - this.py[i];
+            let tz = this.pz[i + 1] - this.pz[i];
+            const tl = Math.hypot(tx, ty, tz) || 1e-9;
+            tx /= tl; ty /= tl; tz /= tl;
+            const nx = this._refNx[i], ny = this._refNy[i], nz = this._refNz[i];
+            const bx = ty * nz - tz * ny, by = tz * nx - tx * nz, bz = tx * ny - ty * nx;
+            const c = Math.cos(this.theta[i]), s = Math.sin(this.theta[i]);
+            out.push({
+                t: { x: tx, y: ty, z: tz },
+                d1: { x: c * nx + s * bx, y: c * ny + s * by, z: c * nz + s * bz },
+                d2: { x: -s * nx + c * bx, y: -s * ny + c * by, z: -s * nz + c * bz },
+                theta: this.theta[i],
+            });
+        }
+        return out;
+    }
+
     // Self-collision between SEGMENTS (not just particles): the rope is a
     // continuous tube, and two segments can cross between their particles
     // while every particle-particle distance stays large — a particle-only
@@ -148,12 +291,54 @@ export class Rope {
     _collide() {
         const n = this.n, d = this.collideDist, d2 = d * d;
         const px = this.px, py = this.py, pz = this.pz, ox = this.ox, oy = this.oy, oz = this.oz;
+        // Spatial-hash broadphase (replaces the O(n^2) all-pairs scan):
+        // insert each segment into every hash cell its AABB, expanded by
+        // the collision distance plus one maxStep of in-pass motion,
+        // overlaps; candidates for segment i are the segments sharing a
+        // cell, deduplicated with a stamp array. Hash-key collisions only
+        // add candidates — the narrow phase below rejects them exactly as
+        // the old midpoint-reach test did.
+        const expand = d + this.maxStep;
+        let maxSeg = 0;
+        for (let i = 0; i < n - 1; i++) maxSeg = Math.max(maxSeg, this.rest[i]);
+        const cell = d + maxSeg;
+        const hash = new Map();
+        const key = (x, y, z) => (x * 73856093) ^ (y * 19349663) ^ (z * 83492791);
+        const cellRange = (i) => [
+            Math.floor((Math.min(px[i], px[i + 1]) - expand) / cell),
+            Math.floor((Math.max(px[i], px[i + 1]) + expand) / cell),
+            Math.floor((Math.min(py[i], py[i + 1]) - expand) / cell),
+            Math.floor((Math.max(py[i], py[i + 1]) + expand) / cell),
+            Math.floor((Math.min(pz[i], pz[i + 1]) - expand) / cell),
+            Math.floor((Math.max(pz[i], pz[i + 1]) + expand) / cell),
+        ];
+        for (let i = 0; i < n - 1; i++) {
+            const [x0, x1, y0, y1, z0, z1] = cellRange(i);
+            for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) {
+                const k = key(x, y, z);
+                let bucket = hash.get(k);
+                if (!bucket) hash.set(k, bucket = []);
+                bucket.push(i);
+            }
+        }
+        this._stamp.fill(-1);
         for (let i = 0; i < n - 1; i++) {
             const ax = px[i], ay = py[i], az = pz[i];
             const bx = px[i + 1], by = py[i + 1], bz = pz[i + 1];
             const d1x = bx - ax, d1y = by - ay, d1z = bz - az;
             const mx = (ax + bx) / 2, my = (ay + by) / 2, mz = (az + bz) / 2;
-            for (let j = i + 3; j < n - 1; j++) {
+            const candidates = [];
+            const [x0, x1, y0, y1, z0, z1] = cellRange(i);
+            for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) {
+                const bucket = hash.get(key(x, y, z));
+                if (!bucket) continue;
+                for (const j of bucket) {
+                    if (j <= i + 2 || this._stamp[j] === i) continue;
+                    this._stamp[j] = i;
+                    candidates.push(j);
+                }
+            }
+            for (const j of candidates) {
                 const cx = px[j], cy = py[j], cz = pz[j];
                 const dx2 = px[j + 1], dy2 = py[j + 1], dz2 = pz[j + 1];
                 // cheap reject: segment midpoints further apart than the two
