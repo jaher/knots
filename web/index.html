@@ -17,6 +17,12 @@
   main { max-width:1180px; margin:0 auto; padding:12px 20px 40px; display:grid;
          grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr); gap:20px; align-items:start; }
   @media (max-width:900px){ main{ grid-template-columns:1fr; } }
+  @media (max-width:560px){
+    header{ padding:18px 14px 4px; } h1{ font-size:24px; } header p{ font-size:15px; }
+    main{ padding:10px 10px 32px; gap:14px; } .card{ padding:12px; }
+    #scene{ height:min(520px, 92vw); } #status{ max-width:calc(100% - 24px); font-size:13px; }
+    footer{ padding:0 14px 28px; }
+  }
   .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
   #scene-wrap { position:relative; }
   #scene { width:100%; height:520px; display:block; border-radius:8px; background:#e8e2d6; touch-action:none; }
@@ -129,9 +135,31 @@
   (symmetric, Δ(1) = 1).</p>
 </footer>
 <script type="importmap">
-{ "imports": { "three": "./vendor/three.module.min.js",
+{ "imports": { "three": "./vendor/three.module.min.js?v=20261213-02",
+               "three/addons/OrbitControls.js": "./vendor/OrbitControls.js?v=20261213-02",
                "three/addons/": "./vendor/" } }
 </script>
-<script type="module" src="./main.js"></script>
+<script>
+  // Surface load/runtime failures in #status instead of a silent blank canvas.
+  (function () {
+    function show(msg) {
+      var el = document.getElementById('status');
+      if (el && !el.dataset.ready) el.textContent = msg;
+    }
+    window.addEventListener('error', function (e) {
+      show('Something failed to load: ' + (e.message || 'script error') +
+           ' — try reloading; if it persists, your browser may not support WebGL/import maps.');
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      show('Something failed: ' + ((e.reason && e.reason.message) || e.reason) + ' — try reloading.');
+    });
+    setTimeout(function () {
+      var el = document.getElementById('status');
+      if (el && !el.dataset.ready && el.textContent === 'Loading\u2026')
+        show('Still loading\u2026 if this does not clear, reload the page (a stale cached copy can do this).');
+    }, 10000);
+  })();
+</script>
+<script type="module" src="./main.js?v=20261213-02"></script>
 </body>
 </html>

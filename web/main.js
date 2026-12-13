@@ -6,8 +6,8 @@
 // an unknot straightens, a knot tightens and jams.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
-import { gridToPath, resample, trace } from './grid.js';
-import { Rope } from './rope.js';
+import { gridToPath, resample, trace } from './grid.js?v=20261213-02';
+import { Rope } from './rope.js?v=20261213-02';
 
 const R = 0.12;                 // rope radius (grid units), same as the Node tests
 const DT = 1 / 240;             // physics substep
@@ -20,8 +20,21 @@ const readoutEl = document.getElementById('pull-readout');
 const pullBtn = document.getElementById('pull-btn');
 const resetBtn = document.getElementById('reset-btn');
 
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+} catch (e) {
+  // e.g. WebGL unavailable/blocked on some mobile browsers: say so in the
+  // status box instead of leaving a blank canvas with "Loading…" forever.
+  statusEl.textContent = 'WebGL could not start on this device/browser (' + e.message +
+    '). The text and invariants still work; try another browser for the 3D rope.';
+  throw e;
+}
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+canvas.addEventListener('webglcontextlost', (e) => {
+  e.preventDefault();
+  statusEl.textContent = 'The 3D view lost its WebGL context (common when folding/unfolding or switching apps) — reload the page to restore it.';
+});
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xe8e2d6);
 const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 1000);
@@ -58,7 +71,7 @@ let pulling = false;
 let pullDone = false;
 let lastEndDist = 0, stillFrames = 0, pullFrames = 0;
 
-function setStatus(t) { statusEl.textContent = t; }
+function setStatus(t) { statusEl.dataset.ready = '1'; statusEl.textContent = t; }
 
 function fitCamera(points) {
   let minX = 1e9, maxX = -1e9, minZ = 1e9, maxZ = -1e9;
@@ -73,7 +86,10 @@ function fitCamera(points) {
   gridHelper.scale.set(span * 1.7, 1, span * 1.7);
   gridHelper.position.set(cx, 0.001, cz);
   controls.target.set(cx, 0, cz);
-  camera.position.set(cx + span * 0.55, span * 0.85, cz + span * 0.75);
+  // Narrow (fold-phone) canvases crop the rope horizontally at the desktop
+  // framing; pull the camera back as aspect drops below ~1.25.
+  const fit = Math.max(1, 1.25 / Math.max(camera.aspect || 1, 0.5));
+  camera.position.set(cx + span * 0.55 * fit, span * 0.85 * fit, cz + span * 0.75 * fit);
   camera.lookAt(cx, 0, cz);
   controls.update();
 }
@@ -257,6 +273,8 @@ function showCase(c) {
 
 function resize() {
   const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (!w || !h) return;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
@@ -265,6 +283,10 @@ window.addEventListener('resize', resize);
 
 function animate() {
   requestAnimationFrame(animate);
+  // Fold/unfold and rotation can change the canvas box without a resize
+  // event reaching us in time; keep the drawing buffer matched to layout.
+  if (canvas.width !== Math.round(canvas.clientWidth * renderer.getPixelRatio()) ||
+      canvas.height !== Math.round(canvas.clientHeight * renderer.getPixelRatio())) resize();
   if (rope) {
     // let the rope settle for a moment, then step physics every frame
     stepPhysics();
@@ -302,7 +324,7 @@ document.getElementById('load-custom').addEventListener('click', () => {
 });
 
 async function init() {
-  const res = await fetch('./cases.json');
+  const res = await fetch('./cases.json?v=20261213-02');
   cases = await res.json();
   resize();
   const btns = document.getElementById('case-buttons');
